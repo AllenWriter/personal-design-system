@@ -5,6 +5,7 @@ import { Providers } from "@/components/shell/providers";
 import { display, mono, sans } from "@/lib/fonts";
 import { i18n } from "@/lib/i18n";
 import { UI } from "@/lib/i18n-ui";
+import "../global.css";
 
 export const metadata: Metadata = {
   title: { default: "Sunbeam", template: "%s · Sunbeam" },
