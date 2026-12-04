@@ -11,7 +11,7 @@
     <script>
       try {
         var t = localStorage.getItem("fx-theme");
-        var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        var dark = t ? t === "dark" : true;
         if (dark) document.documentElement.classList.add("dark");
       } catch (e) {}
     </script>

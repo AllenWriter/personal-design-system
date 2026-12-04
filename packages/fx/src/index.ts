@@ -42,3 +42,5 @@ export { BoardSidebar, type BoardItem, type BoardSidebarProps } from "./board/bo
 export { StockCard, StockChartWidget, MarketOverview, Watchlist, NewsFeed, TextWidget, WidgetFrame, quote } from "./board/widgets.js";
 export { stableIcon, djb2 } from "./board/stable-icon.js";
 export { SAMPLE_BOARD, type BoardConfig, type BoardWidget, type WidgetPosition, type StockCardConfig, type StockChartConfig, type MarketOverviewConfig, type WatchlistConfig, type NewsFeedConfig, type TextWidgetConfig } from "./board/types.js";
+
+export { FxLocaleProvider, useFxText, type FxLocale, type FxText } from "./lib/locale.js";

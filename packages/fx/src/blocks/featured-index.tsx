@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { cn } from "../lib/cn.js";
 import { CoverArt } from "./cover-art.js";
 import { SAMPLE_POSTS, type Post } from "./data.js";
+import { useFxText } from "../lib/locale.js";
 
 export interface FeaturedIndexProps {
   posts?: Post[];
@@ -12,6 +13,7 @@ export interface FeaturedIndexProps {
 
 /** A featured story above an index of every post, filtered by topic. */
 export function FeaturedIndex({ posts = SAMPLE_POSTS, className, title = "Journal" }: FeaturedIndexProps) {
+  const tx = useFxText();
   const [tag, setTag] = useState("All");
   const [feature, ...rest] = posts;
   const tags = useMemo(() => ["All", ...new Set(rest.map((p) => p.tag))], [rest]);
@@ -24,20 +26,20 @@ export function FeaturedIndex({ posts = SAMPLE_POSTS, className, title = "Journa
           <CoverArt seed={feature.slug} kind="sun" label={feature.title} />
         </div>
         <div className="space-y-4 pb-2">
-          <div className="text-sm text-muted-foreground">{title} · Featured</div>
+          <div className="text-sm text-muted-foreground">{title} · {tx.featured}</div>
           <h2 className="text-balance font-display text-4xl font-medium leading-[1.05] tracking-tight">{feature.title}</h2>
           <p className="text-pretty leading-relaxed text-muted-foreground">{feature.excerpt}</p>
-          <div className="text-sm">{feature.author} · {feature.date} · {feature.minutes} min read</div>
+          <div className="text-sm">{feature.author} · {feature.date} · {tx.minRead(feature.minutes)}</div>
         </div>
       </div>
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-          <h3 className="font-display text-xl font-medium">Every post</h3>
+          <h3 className="font-display text-xl font-medium">{tx.everyPost}</h3>
           <div className="flex flex-wrap gap-1">
             {tags.map((t) => (
               <button key={t} onClick={() => setTag(t)} aria-pressed={tag === t}
                 className="h-8 rounded-full px-3 text-sm text-muted-foreground outline-none transition-colors hover:bg-flat-face aria-pressed:bg-foreground aria-pressed:text-background focus-visible:ring-2 focus-visible:ring-ring">
-                {t}
+                {t === "All" ? tx.all : t}
               </button>
             ))}
           </div>

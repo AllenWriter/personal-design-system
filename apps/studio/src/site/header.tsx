@@ -3,8 +3,10 @@ import { motion } from "motion/react";
 import { ThemeButton } from "./theme.js";
 import { go } from "./hash.js";
 import { Wordmark } from "./logo.js";
+import { LangButton, useLang } from "./i18n.js";
 
 export function Header({ view, className }: { view: "docs" | "canvas"; className?: string }) {
+  const { t } = useLang();
   const tab = (id: "docs" | "canvas", label: string) => (
     <button
       onClick={() => go(id)}
@@ -21,11 +23,12 @@ export function Header({ view, className }: { view: "docs" | "canvas"; className
         <Wordmark />
       </button>
       <nav className="flex items-center gap-1 rounded-full border border-border bg-card p-1">
-        {tab("docs", "Docs")}
-        {tab("canvas", "Canvas")}
+        {tab("docs", t("Docs", "文档"))}
+        {tab("canvas", t("Canvas", "画布"))}
       </nav>
       <div className="flex items-center gap-1">
         <span className="hidden font-mono text-xs text-muted-foreground sm:inline">v0.1.0</span>
+        <LangButton />
         <ThemeButton />
       </div>
     </header>

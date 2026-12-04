@@ -8,21 +8,22 @@
  * Effects read Sunbeam's semantic colors, so they follow light and dark.
  * Every loop stops under prefers-reduced-motion.
  */
+@import "./theme.css";
 @source "./src";
 
 :root {
   --fx-sun: var(--yellow-500);
   --fx-sun-soft: var(--yellow-300);
-  --fx-ember: hsl(22 92% 56%);
-  --fx-sky: hsl(206 88% 62%);
-  --fx-leaf: hsl(152 52% 46%);
-  --fx-rose: hsl(352 78% 62%);
-  --fx-up: hsl(152 56% 40%);
-  --fx-down: hsl(356 70% 52%);
+  --fx-ember: var(--red-500);
+  --fx-sky: var(--blue-500);
+  --fx-leaf: hsl(172 62% 42%);
+  --fx-rose: hsl(338 82% 62%);
+  --fx-up: hsl(152 66% 38%);
+  --fx-down: hsl(354 76% 52%);
 }
 .dark {
-  --fx-up: hsl(150 60% 52%);
-  --fx-down: hsl(356 82% 64%);
+  --fx-up: hsl(150 66% 50%);
+  --fx-down: hsl(354 88% 63%);
 }
 
 @theme inline {

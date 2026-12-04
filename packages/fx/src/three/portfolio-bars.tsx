@@ -28,12 +28,12 @@ function Bars({ data }: { data: Holding[] }) {
         const h = 0.3 + d.weight * 6;
         const x = (i % cols) * 0.75 - ((cols - 1) * 0.75) / 2;
         const z = Math.floor(i / cols) * 0.75 - 0.375;
-        const color = d.change >= 0 ? "#1f9d6a" : "#e2456b";
+        const color = d.change >= 0 ? "#22c27a" : "#f0435a";
         return (
           <group key={d.symbol} position={[x, h / 2, z]}>
             <RoundedBox args={[0.5, h, 0.5]} radius={0.06} smoothness={4}
               onPointerOver={(e) => { e.stopPropagation(); setHover(i); }} onPointerOut={() => setHover(null)}>
-              <meshPhysicalMaterial color={hover === i ? "#ffd21f" : color} roughness={0.25} clearcoat={0.8} />
+              <meshPhysicalMaterial color={hover === i ? "#4d8dff" : color} roughness={0.25} clearcoat={0.8} />
             </RoundedBox>
             {hover === i ? (
               <Html position={[0, h / 2 + 0.25, 0]} center distanceFactor={6}>

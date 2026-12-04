@@ -4,6 +4,7 @@ import { priceSeries, seeded } from "../lib/random.js";
 import { candles, CandleChart } from "../finance/candle-chart.js";
 import { Delta } from "../finance/delta.js";
 import { Sparkline } from "../finance/sparkline.js";
+import { useFxText } from "../lib/locale.js";
 import type { MarketOverviewConfig, NewsFeedConfig, StockCardConfig, StockChartConfig, TextWidgetConfig, WatchlistConfig } from "./types.js";
 
 const PERIOD_LEN = { "1D": 39, "1W": 35, "1M": 30, "1Y": 52 } as const;
@@ -92,15 +93,16 @@ export function MarketOverview({ config, className }: { config: MarketOverviewCo
   );
 }
 
-export function Watchlist({ config, className, title = "Watchlist" }: { config: WatchlistConfig; className?: string; title?: string }) {
+export function Watchlist({ config, className, title }: { config: WatchlistConfig; className?: string; title?: string }) {
+  const t = useFxText();
   const [sortBy, setSortBy] = useState(config.sortBy ?? "symbol");
   const rows = useMemo(() => {
     const r = config.symbols.map((s) => ({ s, ...quote(s) }));
     return sortBy === "change" ? r.sort((a, b) => b.change - a.change) : r.sort((a, b) => a.s.localeCompare(b.s));
   }, [config.symbols, sortBy]);
   return (
-    <WidgetFrame className={className} title={title}
-      aside={<button onClick={() => setSortBy(sortBy === "change" ? "symbol" : "change")} className="rounded-full px-2 py-0.5 text-xs text-muted-foreground outline-none hover:bg-flat-face-hover focus-visible:ring-2 focus-visible:ring-ring">Sort: {sortBy === "change" ? "change" : "A–Z"}</button>}>
+    <WidgetFrame className={className} title={title ?? t.watchlist}
+      aside={<button onClick={() => setSortBy(sortBy === "change" ? "symbol" : "change")} className="rounded-full px-2 py-0.5 text-xs text-muted-foreground outline-none hover:bg-flat-face-hover focus-visible:ring-2 focus-visible:ring-ring">{sortBy === "change" ? t.sortChange : t.sortAZ}</button>}>
       <ul className="h-full divide-y divide-border overflow-y-auto">
         {rows.map((r) => (
           <li key={r.s} className="flex items-center justify-between gap-3 py-2">
@@ -115,24 +117,16 @@ export function Watchlist({ config, className, title = "Watchlist" }: { config: 
   );
 }
 
-const HEADLINES = [
-  "Chipmakers extend gains as data-centre orders climb",
-  "Fed minutes point to a slower path for cuts",
-  "EV makers trim prices again ahead of the quarter's end",
-  "Cloud spending guides higher across the big three",
-  "Oil slips as inventories build for a third week",
-  "Treasury yields steady before the jobs report",
-];
-
 export function NewsFeed({ config, className }: { config: NewsFeedConfig; className?: string }) {
+  const t = useFxText();
   const src = config.sources?.length ? config.sources : ["Wire"];
   return (
-    <WidgetFrame className={className} title="News" aside={<span className="text-xs text-muted-foreground">Sample headlines</span>}>
+    <WidgetFrame className={className} title={t.news} aside={<span className="text-xs text-muted-foreground">{t.sampleHeadlines}</span>}>
       <ul className="h-full space-y-3 overflow-y-auto">
-        {HEADLINES.slice(0, config.max_items ?? 5).map((h, i) => (
+        {t.headlines.slice(0, config.max_items ?? 5).map((h, i) => (
           <li key={h} className="group/news">
             <div className="text-[13px] font-medium leading-snug group-hover/news:text-fx-ember">{h}</div>
-            <div className="mt-0.5 text-xs text-muted-foreground">{src[i % src.length]} · {i * 12 + 4} min ago</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">{src[i % src.length]} · {t.minAgo(i * 12 + 4)}</div>
           </li>
         ))}
       </ul>

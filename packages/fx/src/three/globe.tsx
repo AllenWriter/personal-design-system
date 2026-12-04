@@ -58,8 +58,8 @@ function Ring({ city }: { city: City }) {
   });
   return (
     <group position={pos} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), pos.clone().normalize())}>
-      <mesh><circleGeometry args={[0.012, 16]} /><meshBasicMaterial color="#ffd21f" /></mesh>
-      <mesh ref={ref}><ringGeometry args={[0.8, 1, 32]} /><meshBasicMaterial color="#ffd21f" transparent side={THREE.DoubleSide} /></mesh>
+      <mesh><circleGeometry args={[0.012, 16]} /><meshBasicMaterial color="#2fd47f" /></mesh>
+      <mesh ref={ref}><ringGeometry args={[0.8, 1, 32]} /><meshBasicMaterial color="#2fd47f" transparent side={THREE.DoubleSide} /></mesh>
     </group>
   );
 }
@@ -81,23 +81,23 @@ function GlobeBody({ dots = 4200, speed = 0.08 }: { dots?: number; speed?: numbe
   }, [dots]);
   const arcs = useMemo(() => {
     const pairs: [number, number][] = [[0, 1], [1, 2], [0, 10], [10, 5], [5, 3], [3, 4], [4, 6], [6, 7], [7, 1], [0, 8], [6, 9], [2, 3]];
-    return pairs.map(([a, b], i) => ({ a: EXCHANGES[a]!, b: EXCHANGES[b]!, color: i % 3 ? "#ffd21f" : "#ff7a1a", speed: 0.35 + (i % 4) * 0.08 }));
+    return pairs.map(([a, b], i) => ({ a: EXCHANGES[a]!, b: EXCHANGES[b]!, color: i % 3 ? "#2fd47f" : "#ff4d5e", speed: 0.35 + (i % 4) * 0.08 }));
   }, []);
   useFrame((_, dt) => { if (g.current) g.current.rotation.y += dt * speed; });
   return (
     <group ref={g} rotation={[0.35, -1.2, 0]}>
       <mesh>
         <sphereGeometry args={[0.995, 64, 64]} />
-        <meshPhysicalMaterial color="#14120e" roughness={0.55} metalness={0.2} clearcoat={0.6} />
+        <meshPhysicalMaterial color="#060a14" roughness={0.55} metalness={0.2} clearcoat={0.6} />
       </mesh>
       <points geometry={points}>
-        <pointsMaterial size={0.012} color="#8a8070" sizeAttenuation transparent opacity={0.8} />
+        <pointsMaterial size={0.012} color="#51627f" sizeAttenuation transparent opacity={0.8} />
       </points>
       <mesh scale={1.12}>
         <sphereGeometry args={[1, 48, 48]} />
         <shaderMaterial transparent side={THREE.BackSide} depthWrite={false}
           vertexShader={`varying vec3 vN; void main(){ vN = normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);} `}
-          fragmentShader={`varying vec3 vN; void main(){ float i = pow(0.72 - dot(vN, vec3(0,0,1.0)), 3.0); gl_FragColor = vec4(1.0,0.78,0.2,1.0)*i; }`} />
+          fragmentShader={`varying vec3 vN; void main(){ float i = pow(0.72 - dot(vN, vec3(0,0,1.0)), 3.0); gl_FragColor = vec4(0.25,0.55,1.0,1.0)*i; }`} />
       </mesh>
       {EXCHANGES.map((c) => <Ring key={c.name} city={c} />)}
       {arcs.map((a, i) => <Arc key={i} {...a} />)}

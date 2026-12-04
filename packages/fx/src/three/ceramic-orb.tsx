@@ -10,7 +10,7 @@ export interface CeramicOrbProps {
 }
 
 /** A glazed blob that breathes. Clearcoat over a warm body, lit by the studio panels. */
-export function CeramicOrb({ className, color = "#ffd21f", distort = 0.38, speed = 1.6 }: CeramicOrbProps) {
+export function CeramicOrb({ className, color = "#1d4ed8", distort = 0.38, speed = 1.6 }: CeramicOrbProps) {
   return (
     <Stage className={className} camera={{ position: [0, 0, 4.2], fov: 38 }}>
       <Float speed={1.4} rotationIntensity={0.6} floatIntensity={0.8}>

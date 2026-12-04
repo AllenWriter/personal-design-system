@@ -3,11 +3,11 @@ import { cn } from "../lib/cn.js";
 import { seeded } from "../lib/random.js";
 
 const PALETTES = [
-  ["#ffd21f", "#ff7a1a", "#1d1a16", "#f7f1e6"],
+  ["#2fd47f", "#ff4d5e", "#070c18", "#eef4ff"],
   ["#9ad7ff", "#2f6df6", "#0e1420", "#eef4ff"],
   ["#ffb4c2", "#e2456b", "#1a1013", "#fff1f3"],
   ["#b8f5d0", "#1f9d6a", "#0d1812", "#effaf3"],
-  ["#e9d5ff", "#7c3aed", "#120d1d", "#f7f2ff"],
+  ["#7fb2ff", "#2fd47f", "#08101e", "#eef4ff"],
 ];
 
 export interface CoverArtProps {

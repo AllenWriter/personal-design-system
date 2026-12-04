@@ -1,5 +1,6 @@
 import { cn } from "@astrafoundry/design";
 import { Hand, Layers, Maximize, Minus, MousePointer2, Plus, ScanSearch } from "lucide-react";
+import { useLang } from "../site/i18n.js";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 export interface Board {
@@ -36,6 +37,7 @@ export function DesignCanvas({ boards }: { boards: Board[] }) {
   const [layers, setLayers] = useState(() => window.innerWidth >= 768);
   const [dragging, setDragging] = useState(false);
   const viewRef = useRef(view);
+  const { t } = useLang();
   viewRef.current = view;
 
   // Heights of auto-height boards, kept current.
@@ -221,7 +223,7 @@ export function DesignCanvas({ boards }: { boards: Board[] }) {
       {layers ? (
         <aside onPointerDown={(e) => e.stopPropagation()} onWheel={(e) => e.stopPropagation()} data-material="raised"
           className="absolute bottom-16 left-3 top-3 flex w-56 flex-col rounded-3xl border border-border bg-popover/95 p-2 text-popover-foreground shadow-4 backdrop-blur-xl">
-          <div className="flex items-center justify-between px-2 py-1.5 text-xs text-muted-foreground"><span>Artboards</span><span className="font-mono">{boards.length}</span></div>
+          <div className="flex items-center justify-between px-2 py-1.5 text-xs text-muted-foreground"><span>{t("Artboards", "画板")}</span><span className="font-mono">{boards.length}</span></div>
           <ul className="flex-1 space-y-0.5 overflow-y-auto">
             {boards.map((bd) => (
               <li key={bd.id}>
@@ -232,7 +234,7 @@ export function DesignCanvas({ boards }: { boards: Board[] }) {
               </li>
             ))}
           </ul>
-          <p className="px-2 pt-2 text-[11px] leading-snug text-muted-foreground">Scroll to pan · ⌘/Ctrl + scroll or pinch to zoom · double-click a title to focus · Space drag to move</p>
+          <p className="px-2 pt-2 text-[11px] leading-snug text-muted-foreground">{t("Scroll to pan · ⌘/Ctrl + scroll or pinch to zoom · double-click a title to focus · Space drag to move", "滚动平移 · ⌘/Ctrl + 滚动或双指缩放 · 双击标题聚焦 · 按住空格拖动")}</p>
         </aside>
       ) : null}
 
@@ -244,7 +246,7 @@ export function DesignCanvas({ boards }: { boards: Board[] }) {
         const el = vp.current!;
         animateTo({ ...view, x: el.clientWidth / 2 - wx * view.z, y: el.clientHeight / 2 - wy * view.z });
       }}
-        className="absolute bottom-16 right-3 hidden rounded-2xl border border-border bg-popover/95 p-2 shadow-3 backdrop-blur-xl md:block" aria-label="Minimap">
+        className="absolute bottom-16 right-3 hidden rounded-2xl border border-border bg-popover/95 p-2 shadow-3 backdrop-blur-xl md:block" aria-label={t("Minimap", "小地图")}>
         <svg width={mm.w} height={mm.h} className="block">
           {boards.map((bd) => (
             <rect key={bd.id} x={(bd.x - b.x) * mk} y={(bd.y - b.y) * mk} width={bd.w * mk} height={hOf(bd) * mk} rx="1.5"
@@ -258,20 +260,20 @@ export function DesignCanvas({ boards }: { boards: Board[] }) {
       <div onPointerDown={(e) => e.stopPropagation()} data-material="raised"
         className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-0.5 rounded-full border border-border bg-popover/95 p-1 text-popover-foreground shadow-4 backdrop-blur-xl">
         {[
-          { on: tool === "move", icon: <MousePointer2 />, label: "Move (V)", act: () => setTool("move") },
-          { on: tool === "hand", icon: <Hand />, label: "Hand (H)", act: () => setTool("hand") },
+          { on: tool === "move", icon: <MousePointer2 />, label: t("Move (V)", "移动 (V)"), act: () => setTool("move") },
+          { on: tool === "hand", icon: <Hand />, label: t("Hand (H)", "抓手 (H)"), act: () => setTool("hand") },
         ].map((t) => (
           <button key={t.label} title={t.label} aria-label={t.label} aria-pressed={t.on} onClick={t.act}
             className="grid size-9 place-items-center rounded-full text-muted-foreground outline-none hover:bg-flat-face-hover aria-pressed:bg-foreground aria-pressed:text-background focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4">{t.icon}</button>
         ))}
         <span className="mx-1 h-5 w-px bg-border" />
-        <button title="Zoom out (−)" aria-label="Zoom out" onClick={() => zoomAt(0.8)} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-flat-face-hover [&_svg]:size-4"><Minus /></button>
-        <button title="Zoom to 100% (0)" onClick={() => { const el = vp.current!; zoomAt(1 / view.z, el.clientWidth / 2, el.clientHeight / 2); }} className="h-9 w-14 rounded-full font-mono text-xs tabular-nums hover:bg-flat-face-hover">{Math.round(view.z * 100)}%</button>
-        <button title="Zoom in (+)" aria-label="Zoom in" onClick={() => zoomAt(1.25)} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-flat-face-hover [&_svg]:size-4"><Plus /></button>
+        <button title={t("Zoom out (−)", "缩小 (−)")} aria-label={t("Zoom out", "缩小")} onClick={() => zoomAt(0.8)} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-flat-face-hover [&_svg]:size-4"><Minus /></button>
+        <button title={t("Zoom to 100% (0)", "缩放到 100% (0)")} onClick={() => { const el = vp.current!; zoomAt(1 / view.z, el.clientWidth / 2, el.clientHeight / 2); }} className="h-9 w-14 rounded-full font-mono text-xs tabular-nums hover:bg-flat-face-hover">{Math.round(view.z * 100)}%</button>
+        <button title={t("Zoom in (+)", "放大 (+)")} aria-label={t("Zoom in", "放大")} onClick={() => zoomAt(1.25)} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-flat-face-hover [&_svg]:size-4"><Plus /></button>
         <span className="mx-1 h-5 w-px bg-border" />
-        <button title="Fit all (⇧1)" aria-label="Fit all" onClick={fitAll} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-flat-face-hover [&_svg]:size-4"><Maximize /></button>
-        <button title="Zoom to selection (⇧2)" aria-label="Zoom to selection" disabled={!sel} onClick={() => sel && focus(sel)} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-flat-face-hover disabled:opacity-40 [&_svg]:size-4"><ScanSearch /></button>
-        <button title="Artboards" aria-label="Toggle artboards" aria-pressed={layers} onClick={() => setLayers((l) => !l)} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-flat-face-hover aria-pressed:text-foreground [&_svg]:size-4"><Layers /></button>
+        <button title={t("Fit all (⇧1)", "显示全部 (⇧1)")} aria-label={t("Fit all", "显示全部")} onClick={fitAll} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-flat-face-hover [&_svg]:size-4"><Maximize /></button>
+        <button title={t("Zoom to selection (⇧2)", "缩放到选中 (⇧2)")} aria-label={t("Zoom to selection", "缩放到选中")} disabled={!sel} onClick={() => sel && focus(sel)} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-flat-face-hover disabled:opacity-40 [&_svg]:size-4"><ScanSearch /></button>
+        <button title={t("Artboards", "画板")} aria-label={t("Toggle artboards", "显示/隐藏画板列表")} aria-pressed={layers} onClick={() => setLayers((l) => !l)} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-flat-face-hover aria-pressed:text-foreground [&_svg]:size-4"><Layers /></button>
       </div>
     </div>
   );

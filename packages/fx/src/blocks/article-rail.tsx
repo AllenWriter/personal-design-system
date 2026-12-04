@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../lib/cn.js";
+import { useFxText } from "../lib/locale.js";
 
 export interface ArticleSection { id: string; title: string; body: string[] }
 
@@ -18,6 +19,7 @@ export interface ArticleRailProps {
  * section is read, and the one in view is lit. Click an entry to jump.
  */
 export function ArticleRail({ title, dek, byline, sections, className, scrollRoot }: ArticleRailProps) {
+  const t = useFxText();
   const refs = useRef<(HTMLElement | null)[]>([]);
   const [progress, setProgress] = useState<number[]>(() => sections.map(() => 0));
   useEffect(() => {
@@ -41,7 +43,7 @@ export function ArticleRail({ title, dek, byline, sections, className, scrollRoo
   const active = progress.findIndex((p) => p > 0 && p < 1);
   return (
     <article className={cn("grid gap-10 md:grid-cols-[13rem_minmax(0,1fr)]", className)}>
-      <nav aria-label="Contents" className="hidden md:block">
+      <nav aria-label={t.contents} className="hidden md:block">
         <ol className="sticky top-6 space-y-1">
           {sections.map((s, i) => (
             <li key={s.id}>

@@ -18,17 +18,33 @@ export interface TextGenerateProps {
  * shows it at once. Replays whenever `text` changes.
  */
 export function TextGenerate({ text, className, stagger = 0.07, duration = 0.6, highlight = [], as: Tag = "p" }: TextGenerateProps) {
-  const words = text.split(" ");
+  // Latin text arrives word by word. CJK text has no spaces, so it arrives
+  // character by character, keeping each highlighted word whole.
+  const cjk = /[\u3000-\u9fff\uff00-\uffef]/.test(text);
+  const tokens: { s: string; hi: boolean; gap: boolean }[] = [];
+  if (!cjk) {
+    const words = text.split(" ");
+    words.forEach((w, i) => tokens.push({ s: w, hi: highlight.includes(w.replace(/[.,!?]/g, "")), gap: i < words.length - 1 }));
+  } else {
+    const esc = highlight.filter(Boolean).map((h) => h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    const parts = esc.length ? text.split(new RegExp(`(${esc.join("|")})`)) : [text];
+    for (const part of parts) {
+      if (!part) continue;
+      if (highlight.includes(part)) tokens.push({ s: part, hi: true, gap: false });
+      else for (const ch of Array.from(part)) tokens.push({ s: ch, hi: false, gap: ch === " " });
+    }
+  }
+  const step = cjk ? stagger * 0.5 : stagger;
   return (
     <Tag key={text} className={cn("fx-motion text-balance", className)}>
-      {words.map((w, i) => (
+      {tokens.map((tk, i) => (
         <span
           key={i}
-          className={cn("inline-block", highlight.includes(w.replace(/[.,!?]/g, "")) && "text-fx-ember")}
-          style={{ animation: `fx-word ${duration}s cubic-bezier(0.22,1,0.36,1) ${i * stagger}s both` }}
+          className={cn("inline-block", tk.hi && "text-fx-ember")}
+          style={{ animation: `fx-word ${duration}s cubic-bezier(0.22,1,0.36,1) ${i * step}s both` }}
         >
-          {w}
-          {i < words.length - 1 ? " " : ""}
+          {tk.s === " " ? "\u00a0" : tk.s}
+          {!cjk && tk.gap ? "\u00a0" : ""}
         </span>
       ))}
     </Tag>

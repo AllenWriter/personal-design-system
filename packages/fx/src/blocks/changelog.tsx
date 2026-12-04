@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { cn } from "../lib/cn.js";
+import { useFxText } from "../lib/locale.js";
 
 export interface Release { version: string; date: string; kind: "New" | "Improved" | "Fixed"; title: string; notes: string[] }
 
@@ -19,6 +20,7 @@ const KIND: Record<Release["kind"], string> = {
 
 /** Releases on a timeline, narrowed live by a search box and kind filters. */
 export function Changelog({ releases = SAMPLE_RELEASES, className }: { releases?: Release[]; className?: string }) {
+  const t = useFxText();
   const [q, setQ] = useState("");
   const [kind, setKind] = useState<Release["kind"] | "All">("All");
   const needle = q.trim().toLowerCase();
@@ -30,12 +32,12 @@ export function Changelog({ releases = SAMPLE_RELEASES, className }: { releases?
       <div className="flex flex-wrap items-center gap-2">
         <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-border bg-card px-4 focus-within:ring-2 focus-within:ring-ring">
           <Search className="size-4 text-muted-foreground" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search releases" className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.searchReleases} className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm" />
         </label>
         {(["All", "New", "Improved", "Fixed"] as const).map((k) => (
           <button key={k} aria-pressed={kind === k} onClick={() => setKind(k)}
             className="h-10 rounded-full px-3 text-sm text-muted-foreground outline-none hover:bg-flat-face aria-pressed:bg-flat-face-pressed aria-pressed:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
-            {k}
+            {k === "All" ? t.all : t.kind[k]}
           </button>
         ))}
       </div>
@@ -45,7 +47,7 @@ export function Changelog({ releases = SAMPLE_RELEASES, className }: { releases?
             <span className="absolute -left-[1.85rem] top-1.5 size-2.5 rounded-full border-2 border-background bg-fx-sun ring-1 ring-border" />
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <span className="font-mono">v{r.version}</span><span>{r.date}</span>
-              <span className={cn("rounded-full px-2 py-0.5 font-medium", KIND[r.kind])}>{r.kind}</span>
+              <span className={cn("rounded-full px-2 py-0.5 font-medium", KIND[r.kind])}>{t.kind[r.kind]}</span>
             </div>
             <h4 className="mt-1 font-display text-lg font-medium">{r.title}</h4>
             <ul className="mt-1 list-disc space-y-0.5 pl-4 text-sm text-muted-foreground">
@@ -53,7 +55,7 @@ export function Changelog({ releases = SAMPLE_RELEASES, className }: { releases?
             </ul>
           </li>
         ))}
-        {!shown.length ? <li className="text-sm text-muted-foreground">No release matches “{q}”.</li> : null}
+        {!shown.length ? <li className="text-sm text-muted-foreground">{t.noMatch(q)}</li> : null}
       </ol>
     </section>
   );
