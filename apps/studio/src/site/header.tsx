@@ -20,14 +20,39 @@ function GitHubIcon() {
   );
 }
 
+/** Lightness (0 dark … 1 light) of a computed CSS colour, or null when it is mostly see-through. */
+function lightness(c: string): number | null {
+  const n = c.match(/-?[\d.]+%?/g)?.map((v) => (v.endsWith("%") ? parseFloat(v) / 100 : parseFloat(v)));
+  if (!n || n.length < 3) return null;
+  const alpha = c.includes("/") || c.startsWith("rgba") ? n[n.length - 1]! : 1;
+  if (alpha < 0.5) return null;
+  if (c.startsWith("oklab") || c.startsWith("oklch")) return n[0]!;
+  if (c.startsWith("lab") || c.startsWith("lch")) return n[0]! / 100;
+  const [r, g, bl] = c.startsWith("color(") ? n.slice(0, 3) : n.slice(0, 3).map((v) => v / 255);
+  const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  return Math.cbrt(0.2126 * lin(r!) + 0.7152 * lin(g!) + 0.0722 * lin(bl!)); // ≈ OKLab L
+}
+
+/** The first solid background under a point, read from the element there and its ancestors. */
+function backdropAt(x: number, y: number, skip: Element): number | null {
+  const hit = document.elementsFromPoint(x, y).find((e) => !skip.contains(e) && !e.contains(skip));
+  for (let e: Element | null = hit ?? null; e; e = e.parentElement) {
+    const l = lightness(getComputedStyle(e).backgroundColor);
+    if (l !== null) return l;
+  }
+  return null;
+}
+
 /**
- * Past the first few pixels the capsule narrows. Like Apple's glass it also
- * reads what it floats over: above a dark section it turns dark itself.
+ * Past the first few pixels the capsule narrows. Like Apple's glass it reads
+ * what it floats over: only when most of it sits on dark does it turn dark,
+ * and it waits for most of it to be light again before turning back.
  */
 function useGlassState(ref: React.RefObject<HTMLElement | null>) {
   const [st, set] = useState({ scrolled: false, overDark: false });
   useEffect(() => {
     let raf = 0;
+    let wasDark = false;
     const read = () => {
       raf = 0;
       const el = ref.current;
@@ -36,13 +61,16 @@ function useGlassState(ref: React.RefObject<HTMLElement | null>) {
         const r = el.getBoundingClientRect();
         const y = r.top + r.height / 2;
         let dark = 0, n = 0;
-        for (const fx of [0.15, 0.5, 0.85]) {
-          const under = document.elementsFromPoint(r.left + r.width * fx, y).find((x) => !el.contains(x) && !x.contains(el));
+        for (let i = 0; i < 9; i++) {
+          const l = backdropAt(r.left + r.width * (0.06 + i * 0.11), y, el);
+          if (l === null) continue;
           n++;
-          if (under?.closest(".dark")) dark++;
+          if (l < 0.5) dark++;
         }
-        overDark = dark * 2 > n;
+        const share = n ? dark / n : 0;
+        overDark = wasDark ? share > 0.4 : share >= 0.7;
       }
+      wasDark = overDark;
       const scrolled = scrollY > 8;
       set((s) => (s.scrolled === scrolled && s.overDark === overDark ? s : { scrolled, overDark }));
     };
@@ -87,12 +115,13 @@ export function Header({ view, className }: { view: "docs" | "canvas"; className
         <header
           ref={bar}
           className={cn(
-            overDark && "dark text-foreground",
+            overDark && "dark",
+            "text-foreground transition-colors duration-500 [&_a]:transition-colors [&_a]:duration-500 [&_button]:transition-colors [&_button]:duration-500",
             "pointer-events-auto relative mx-auto grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-2 pl-3 pr-1.5 transition-[max-width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] sm:gap-3 sm:pl-4 sm:pr-2",
             solid ? "max-w-[1000px]" : "max-w-[1240px]",
           )}
         >
-          <LiquidGlass radius={28} />
+          <LiquidGlass radius={28} blur={16} />
           <div className="relative flex min-w-0 items-center gap-2.5">
             <button onClick={() => go("docs")} className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Jens' Design System home">
               <Wordmark />

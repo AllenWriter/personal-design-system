@@ -50,13 +50,13 @@
 
 /* Liquid glass: a thin tint of the page, a sheen across the top, a lit rim. */
 :root {
-  --fx-glass-tint: color-mix(in oklab, var(--background) 52%, transparent);
+  --fx-glass-tint: color-mix(in oklab, var(--background) 70%, transparent);
   --fx-glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.32), rgb(255 255 255 / 0) 55%);
   --fx-glass-rim: inset 0 1px 0 0 rgb(255 255 255 / 0.85), inset 0 -1px 0 0 rgb(255 255 255 / 0.3), inset 0 0 0 0.5px rgb(0 0 0 / 0.08), inset 1px 0 2px -1px rgb(255 255 255 / 0.6), inset -1px 0 2px -1px rgb(255 255 255 / 0.6);
   --fx-glass-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.22), 0 2px 6px -2px rgb(0 0 0 / 0.06);
 }
 .dark {
-  --fx-glass-tint: color-mix(in oklab, var(--background) 48%, transparent);
+  --fx-glass-tint: color-mix(in oklab, var(--background) 62%, transparent);
   --fx-glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0) 55%);
   --fx-glass-rim: inset 0 1px 0 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 0 rgb(255 255 255 / 0.06), inset 0 0 0 0.5px rgb(255 255 255 / 0.1), inset 1px 0 2px -1px rgb(255 255 255 / 0.12), inset -1px 0 2px -1px rgb(255 255 255 / 0.12);
   --fx-glass-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.3);

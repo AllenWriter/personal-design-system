@@ -127,9 +127,9 @@ export function LiquidGlass({ children, className, radius = 999, blur = 10, refr
         </svg>
       ) : null}
       <div className="absolute inset-0 overflow-hidden" style={{ borderRadius: r, backdropFilter: backdrop, WebkitBackdropFilter: backdrop }} />
-      <div className="absolute inset-0" style={{ borderRadius: r, background: "var(--fx-glass-tint)" }} />
+      <div className="absolute inset-0 transition-[background-color] duration-500" style={{ borderRadius: r, backgroundColor: "var(--fx-glass-tint)" }} />
       <div className="absolute inset-0" style={{ borderRadius: r, background: "var(--fx-glass-sheen)" }} />
-      <div className="absolute inset-0" style={{ borderRadius: r, boxShadow: "var(--fx-glass-rim), var(--fx-glass-shadow)" }} />
+      <div className="absolute inset-0 transition-shadow duration-500" style={{ borderRadius: r, boxShadow: "var(--fx-glass-rim), var(--fx-glass-shadow)" }} />
       {children}
     </div>
   );
