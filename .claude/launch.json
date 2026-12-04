@@ -29,6 +29,20 @@
         "3200"
       ],
       "port": 3200
+    },
+    {
+      "name": "studio",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "studio",
+        "exec",
+        "vite",
+        "--port",
+        "3300",
+        "--strictPort"
+      ],
+      "port": 3300
     }
   ]
 }

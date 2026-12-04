@@ -1,0 +1,86 @@
+/*
+ * Sunbeam FX. Import after Sunbeam:
+ *
+ *   @import "tailwindcss";
+ *   @import "@astrafoundry/design/styles.css";
+ *   @import "@astrafoundry/fx/styles.css";
+ *
+ * Effects read Sunbeam's semantic colors, so they follow light and dark.
+ * Every loop stops under prefers-reduced-motion.
+ */
+@source "./src";
+
+:root {
+  --fx-sun: var(--yellow-500);
+  --fx-sun-soft: var(--yellow-300);
+  --fx-ember: hsl(22 92% 56%);
+  --fx-sky: hsl(206 88% 62%);
+  --fx-leaf: hsl(152 52% 46%);
+  --fx-rose: hsl(352 78% 62%);
+  --fx-up: hsl(152 56% 40%);
+  --fx-down: hsl(356 70% 52%);
+}
+.dark {
+  --fx-up: hsl(150 60% 52%);
+  --fx-down: hsl(356 82% 64%);
+}
+
+@theme inline {
+  --color-fx-sun: var(--fx-sun);
+  --color-fx-ember: var(--fx-ember);
+  --color-fx-sky: var(--fx-sky);
+  --color-fx-leaf: var(--fx-leaf);
+  --color-fx-rose: var(--fx-rose);
+  --color-fx-up: var(--fx-up);
+  --color-fx-down: var(--fx-down);
+}
+
+@keyframes fx-aurora {
+  from { background-position: 50% 50%, 50% 50%; }
+  to { background-position: 350% 50%, 350% 50%; }
+}
+@keyframes fx-spin { to { transform: rotate(1turn); } }
+@keyframes fx-beam { from { stroke-dashoffset: 1; } to { stroke-dashoffset: -1; } }
+@keyframes fx-meteor {
+  0% { transform: rotate(215deg) translateX(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotate(215deg) translateX(-640px); opacity: 0; }
+}
+@keyframes fx-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes fx-float { 50% { transform: translateY(-6px); } }
+@keyframes fx-pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.fx-aurora {
+  --fx-stripes: repeating-linear-gradient(100deg, var(--background) 0%, var(--background) 7%, transparent 10%, transparent 12%, var(--background) 16%);
+  --fx-glow: repeating-linear-gradient(100deg, var(--fx-sun) 10%, var(--fx-ember) 16%, var(--fx-sky) 22%, var(--fx-sun-soft) 28%, var(--fx-rose) 34%);
+  background-image: var(--fx-stripes), var(--fx-glow);
+  background-size: 300%, 200%;
+  background-position: 50% 50%, 50% 50%;
+  filter: blur(10px);
+  mask-image: radial-gradient(ellipse at 100% 0%, black 10%, transparent 70%);
+}
+.fx-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--fx-stripes), var(--fx-glow);
+  background-size: 200%, 100%;
+  background-attachment: fixed;
+  mix-blend-mode: difference;
+  animation: fx-aurora 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-motion,
+  .fx-motion *,
+  .fx-aurora::after {
+    animation: none !important;
+  }
+}
+
+@keyframes fx-word {
+  from { opacity: 0; filter: blur(10px); transform: translateY(6px); }
+}

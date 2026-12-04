@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "@astrafoundry/design/styles.css";
+@import "@astrafoundry/fx/styles.css";
+
+@source "../../../packages/web/src";
+@source "../../../packages/fx/src";
+@source "./";
+
+html {
+  scrollbar-gutter: stable;
+}
+body {
+  overflow-x: clip;
+}
+.code {
+  font-family: var(--font-stack-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+.code .k { color: var(--fx-ember); }
+.code .s { color: var(--fx-leaf); }
+.code .t { color: var(--fx-sky); }
+.code .c { color: var(--muted-foreground); }

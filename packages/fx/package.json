@@ -1,0 +1,61 @@
+{
+  "name": "@astrafoundry/fx",
+  "version": "0.1.0",
+  "description": "Sunbeam FX: effect components, editorial blocks, finance parts and 3D assets built on the Sunbeam tokens.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./three": {
+      "types": "./src/three/index.ts",
+      "import": "./src/three/index.ts"
+    },
+    "./styles.css": "./styles.css"
+  },
+  "files": [
+    "src",
+    "styles.css",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@astrafoundry/design": "workspace:*",
+    "@react-three/drei": "^10",
+    "@react-three/fiber": "^9",
+    "react": "^19",
+    "react-dom": "^19",
+    "three": ">=0.170"
+  },
+  "dependencies": {
+    "lucide-react": "^1.87.0",
+    "motion": "^13.5.1"
+  },
+  "devDependencies": {
+    "@astrafoundry/design": "workspace:*",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "typescript": "~5.9.3"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    },
+    "@react-three/fiber": {
+      "optional": true
+    },
+    "@react-three/drei": {
+      "optional": true
+    }
+  }
+}
