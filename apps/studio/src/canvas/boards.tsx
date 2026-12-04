@@ -2,7 +2,7 @@ import { Button } from "@astrafoundry/design";
 import {
   AnchorPills, ArticleRail, Aurora, BentoCard, BentoGrid, Beams, CandleChart, Changelog, CoverArt, CtaBand, Delta, Faq,
   FeaturedIndex, GlowBorder, JournalPoster, Keyboard, LampHeader, Meteors, MovingBorder, ParticleField, QuoteMarquee,
-  Sparkline, SplitLogo, SpotlightCard, StatTile, TextGenerate, TickerStrip, TiltCard, TiltLayer, candles, priceSeries,
+  Sparkline, SplitLogo, MarketBoard, BoardSidebar, SAMPLE_BOARD, SpotlightCard, StatTile, TextGenerate, TickerStrip, TiltCard, TiltLayer, candles, priceSeries,
 } from "@astrafoundry/fx";
 import { ArrowRight, Bell, BookOpen, ChartCandlestick, Home, LayoutGrid, NotebookPen, Search, Settings, Sparkles, Wallet } from "lucide-react";
 import { useRef, useState } from "react";
@@ -248,6 +248,30 @@ function Specimens() {
   );
 }
 
+function AppBoard() {
+  const [boards, setBoards] = useState([{ id: "b-tech", name: "Tech watch" }, { id: "b-div", name: "Dividend income" }, { id: "b-ev", name: "EV supply chain" }, { id: "b-macro", name: "Macro & rates" }]);
+  const [sel, setSel] = useState("b-tech");
+  const name = boards.find((b) => b.id === sel)?.name ?? "";
+  return (
+    <div className="flex h-full flex-col bg-background">
+      <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-5">
+        <MnLogo />
+        <div className="flex items-center gap-1 text-sm text-muted-foreground">{["Boards", "Notes", "Learn", "Explore"].map((l, i) => <span key={l} className={`rounded-xl px-3 py-1.5 ${i === 0 ? "bg-flat-face-pressed text-foreground" : ""}`}>{l}</span>)}</div>
+        <span className="grid size-8 place-items-center rounded-full bg-fx-sun font-display text-sm text-[var(--ink-900)]">K</span>
+      </div>
+      <div className="flex min-h-0 flex-1">
+        <BoardSidebar boards={boards} selected={sel} onSelect={setSel}
+          onCreate={(n) => { const id = `b-${Date.now()}`; setBoards((b) => [...b, { id, name: n }]); setSel(id); }}
+          onDelete={(id) => setBoards((b) => b.filter((x) => x.id !== id))} />
+        <main className="min-w-0 flex-1 overflow-hidden p-5">
+          <div className="mb-4 flex items-baseline justify-between"><h2 className="font-display text-3xl font-medium tracking-tight">{name}</h2><span className="text-xs text-muted-foreground">12-column board · quotes 15 min delayed · sample data</span></div>
+          <MarketBoard config={SAMPLE_BOARD} rowHeight={78} />
+        </main>
+      </div>
+    </div>
+  );
+}
+
 export const BOARDS: Board[] = [
   { id: "landing", name: "Money New · Landing", note: "Rebuilt from moneynew.net", x: 0, y: 0, w: 1440, render: () => <Landing /> },
   { id: "globe", name: "Markets · 3D hero", note: "Globe, beams, meteors", x: 1680, y: 0, w: 1440, h: 860, dark: true, render: () => <GlobeHero /> },
@@ -256,5 +280,6 @@ export const BOARDS: Board[] = [
   { id: "watchlist", name: "Mobile · Watchlist", x: 3360, y: 0, w: 390, h: 844, render: () => <MobileWatchlist /> },
   { id: "pro", name: "Mobile · Pro", x: 3830, y: 0, w: 390, h: 844, dark: true, render: () => <MobilePro /> },
   { id: "journal", name: "Journal · Index", note: "Poster + filterable index", x: 3360, y: 1100, w: 1280, render: () => <Journal /> },
+  { id: "app", name: "Money New · App board", note: "From the app’s CanvasConfig", x: 4880, y: 1660, w: 1440, h: 860, render: () => <AppBoard /> },
   { id: "specimens", name: "Specimens", note: "Every part, alone", x: 4880, y: 0, w: 1100, render: () => <Specimens /> },
 ];

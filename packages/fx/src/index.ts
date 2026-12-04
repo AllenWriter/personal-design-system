@@ -35,3 +35,10 @@ export { CtaBand, type CtaBandProps } from "./finance/cta-band.js";
 
 export { seeded, priceSeries } from "./lib/random.js";
 export { usePointerVars } from "./lib/use-pointer.js";
+
+// Boards, abstracted from the Money New app (its CanvasConfig model).
+export { MarketBoard, type MarketBoardProps } from "./board/market-board.js";
+export { BoardSidebar, type BoardItem, type BoardSidebarProps } from "./board/board-sidebar.js";
+export { StockCard, StockChartWidget, MarketOverview, Watchlist, NewsFeed, TextWidget, WidgetFrame, quote } from "./board/widgets.js";
+export { stableIcon, djb2 } from "./board/stable-icon.js";
+export { SAMPLE_BOARD, type BoardConfig, type BoardWidget, type WidgetPosition, type StockCardConfig, type StockChartConfig, type MarketOverviewConfig, type WatchlistConfig, type NewsFeedConfig, type TextWidgetConfig } from "./board/types.js";

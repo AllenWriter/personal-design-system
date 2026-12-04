@@ -2,7 +2,7 @@ import { Button } from "@astrafoundry/design";
 import {
   AnchorPills, ArticleRail, Aurora, BentoCard, BentoGrid, Beams, CandleChart, Changelog, CoverArt, CtaBand, Faq,
   FeaturedIndex, GlowBorder, JournalPoster, Keyboard, LampHeader, Meteors, MovingBorder, ParticleField, PostCard,
-  QuoteMarquee, SAMPLE_POSTS, Sparkline, SplitLogo, SpotlightCard, StatTile, TextGenerate, TickerStrip, TiltCard,
+  QuoteMarquee, SAMPLE_POSTS, SAMPLE_BOARD, MarketBoard, BoardSidebar, StockCard, Watchlist, NewsFeed, MarketOverview, Sparkline, SplitLogo, SpotlightCard, StatTile, TextGenerate, TickerStrip, TiltCard,
   TiltLayer, candles, priceSeries,
 } from "@astrafoundry/fx";
 import { ArrowRight, NotebookPen, Sparkles } from "lucide-react";
@@ -10,7 +10,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { ARTICLE, FAQ, QUOTES } from "../site/content.js";
 import { CeramicOrb, CoinStack, Globe, PortfolioBars } from "../site/three-lazy.js";
 
-export type Group = "Effects" | "Editorial blocks" | "Finance" | "3D assets";
+export type Group = "Effects" | "Editorial blocks" | "Finance" | "Money New app" | "3D assets";
 export interface Prop { name: string; type: string; def?: string; desc: string }
 export interface Entry {
   id: string;
@@ -30,6 +30,17 @@ export interface Entry {
 function Anchors() {
   const [v, setV] = useState("Features");
   return <AnchorPills items={["Overview", "Features", "Benefits", "Philosophy"]} value={v} onChange={setV} />;
+}
+function Sidebar() {
+  const [boards, setBoards] = useState([{ id: "b-tech", name: "Tech watch" }, { id: "b-div", name: "Dividend income" }, { id: "b-ev", name: "EV supply chain" }, { id: "b-macro", name: "Macro & rates" }]);
+  const [sel, setSel] = useState("b-tech");
+  return (
+    <div className="h-[380px] overflow-hidden rounded-2xl border border-border">
+      <BoardSidebar boards={boards} selected={sel} onSelect={setSel}
+        onCreate={(name) => { const id = `b-${Date.now()}`; setBoards((b) => [...b, { id, name }]); setSel(id); }}
+        onDelete={(id) => setBoards((b) => b.filter((x) => x.id !== id))} />
+    </div>
+  );
 }
 function Article() {
   const root = useRef<HTMLDivElement>(null);
@@ -357,6 +368,74 @@ export const ENTRIES: Entry[] = [
 />`,
   },
 
+  // ——— Money New app ———
+  {
+    id: "market-board", name: "Market board", group: "Money New app", origin: "From the Money New app · CanvasConfig",
+    summary: "Renders a saved Money New board as is: a 12-column grid where each widget sits at its x, y, w, h, with the app's own config field names. Change the config and the board follows.",
+    height: "auto", demo: () => <div className="w-full rounded-2xl bg-background p-4"><MarketBoard config={SAMPLE_BOARD} rowHeight={76} /></div>,
+    code: `import { MarketBoard } from "@astrafoundry/fx";
+
+const board = {
+  metadata: { name: "Tech watch", version: "1.0.0" },
+  layout: { grid_columns: 12, grid_rows: 8, gap: 12 },
+  components: [
+    { id: "tsla", type: "stock_card",
+      position: { x: 0, y: 0, w: 4, h: 2 },
+      config: { symbol: "TSLA", display_mode: "detailed", show_chart: true } },
+  ],
+};
+
+<MarketBoard config={board} rowHeight={84} />`,
+    props: [
+      { name: "config", type: "BoardConfig", desc: "metadata, layout (grid_columns, gap) and components." },
+      { name: "rowHeight", type: "number", def: "84", desc: "Height of one grid row in px." },
+      { name: "components[].type", type: '"stock_card" | "stock_chart" | "market_overview" | "watchlist" | "news_feed" | "text_widget"', desc: "The widget." },
+    ],
+  },
+  {
+    id: "stock-card", name: "Stock card", group: "Money New app", origin: "From the Money New app · stock_card widget",
+    summary: "One symbol, compact (price and change) or detailed (with its line and a 1D / 1W / 1M / 1Y switch).",
+    demo: () => (
+      <div className="grid w-full max-w-2xl grid-cols-[1.4fr_1fr] gap-3">
+        <div className="h-48"><StockCard config={{ symbol: "TSLA", display_mode: "detailed", show_chart: true, chart_period: "1D" }} /></div>
+        <div className="grid gap-3"><div className="h-[5.6rem]"><StockCard config={{ symbol: "AAPL", display_mode: "compact" }} /></div><div className="h-[5.6rem]"><StockCard config={{ symbol: "MSFT", display_mode: "compact" }} /></div></div>
+      </div>
+    ),
+    code: `<StockCard config={{ symbol: "TSLA", display_mode: "detailed", chart_period: "1D" }} />
+<StockCard config={{ symbol: "AAPL", display_mode: "compact" }} />`,
+  },
+  {
+    id: "market-overview", name: "Market overview", group: "Money New app", origin: "From the Money New app · market_overview widget",
+    summary: "The indices across the top of a board, each with its line and change.",
+    demo: () => <MarketOverview className="w-full" config={{ indices: ["SPY", "QQQ", "DIA", "IWM"] }} />,
+    code: `<MarketOverview config={{ indices: ["SPY", "QQQ", "DIA"] }} />`,
+  },
+  {
+    id: "watchlist", name: "Watchlist & news", group: "Money New app", origin: "From the Money New app · watchlist and news_feed widgets",
+    summary: "A watchlist that sorts by symbol or by change, beside a feed of headlines. Headlines here are samples.",
+    height: 340,
+    demo: () => (
+      <div className="grid h-full w-full max-w-3xl grid-cols-2 gap-3">
+        <Watchlist config={{ symbols: ["GOOGL", "AMZN", "META", "AMD", "BRK.B", "KO"], sortBy: "change" }} />
+        <NewsFeed config={{ sources: ["Reuters", "Bloomberg"], max_items: 4 }} />
+      </div>
+    ),
+    code: `<Watchlist config={{ symbols: ["GOOGL", "AMZN"], sortBy: "change" }} />
+<NewsFeed config={{ sources: ["Reuters"], max_items: 4 }} />`,
+  },
+  {
+    id: "board-sidebar", name: "Board sidebar", group: "Money New app", origin: "From the Money New app · Sidebar",
+    summary: "The list of a user's boards: a dashed New board row, an icon per board chosen from its id with DJB2 so it never changes, delete on hover (never the last one) and a collapse to icons. Try adding one.",
+    height: "auto", demo: () => <Sidebar />,
+    code: `<BoardSidebar
+  boards={boards}
+  selected={id}
+  onSelect={setId}
+  onCreate={(name) => add(name)}
+  onDelete={(id) => remove(id)}
+/>`,
+  },
+
   // ——— 3D ———
   {
     id: "globe", name: "Market globe", group: "3D assets", origin: "After Aceternity · GitHub Globe; Three.js",
@@ -399,6 +478,7 @@ export const ENTRIES: Entry[] = [
 export const GROUPS: { name: Group; blurb: string }[] = [
   { name: "Effects", blurb: "Light, depth and motion that follow the pointer." },
   { name: "Editorial blocks", blurb: "Blog and article layouts for a product's journal." },
-  { name: "Finance", blurb: "Parts abstracted from Money New." },
+  { name: "Finance", blurb: "Parts abstracted from the Money New site." },
+  { name: "Money New app", blurb: "The board model and widgets of the Money New app." },
   { name: "3D assets", blurb: "Three.js scenes that load on demand." },
 ];

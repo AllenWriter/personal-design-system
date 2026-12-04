@@ -122,7 +122,7 @@ export function DocsPage({ section }: { section: string }) {
   useEffect(() => {
     if (!section || section === "docs") return;
     const el = document.getElementById(section);
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+    if (el) el.scrollIntoView({ block: "start" });
   }, [section]);
   const [active, setActive] = useState("");
   useEffect(() => {
