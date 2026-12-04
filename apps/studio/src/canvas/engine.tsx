@@ -1,4 +1,5 @@
 import { cn } from "@astrafoundry/design";
+import { BOARD_EVENT, takePendingBoard } from "../site/command.js";
 import { Hand, Layers, Maximize, Minus, MousePointer2, Plus, ScanSearch } from "lucide-react";
 import { useLang } from "../site/i18n.js";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -95,7 +96,16 @@ export function DesignCanvas({ boards }: { boards: Board[] }) {
     const W = el.clientWidth - left, H = el.clientHeight - 64;
     const z = clamp(Math.min((W - 120) / r.w, (H - 120) / r.h), MIN, 1);
     setView({ z, x: left + (W - r.w * z) / 2 - r.x * z, y: (H - r.h * z) / 2 - r.y * z });
-  }, [heights, boards, bounds, layers]);
+    const pending = takePendingBoard();
+    if (pending) setTimeout(() => focus(pending), 120);
+  }, [heights, boards, bounds, layers, focus]);
+
+  // The command menu asks for a board by id.
+  useEffect(() => {
+    const on = (e: Event) => focus((e as CustomEvent<string>).detail);
+    addEventListener(BOARD_EVENT, on);
+    return () => removeEventListener(BOARD_EVENT, on);
+  }, [focus]);
 
   const zoomAt = useCallback((factor: number, cx?: number, cy?: number) => {
     const el = vp.current!;

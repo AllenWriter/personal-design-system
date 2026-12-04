@@ -39,7 +39,7 @@ export function LangButton() {
     <button
       onClick={() => setLang(lang === "zh" ? "en" : "zh")}
       aria-label={lang === "zh" ? "Switch to English" : "切换到中文"}
-      className="h-9 rounded-full px-2 text-sm sm:h-10 sm:px-3 text-muted-foreground outline-none hover:bg-flat-face-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+      className="h-9 whitespace-nowrap rounded-full px-2 text-sm sm:h-10 sm:px-3 text-muted-foreground outline-none hover:bg-flat-face-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
     >
       {lang === "zh" ? "EN" : "中文"}
     </button>
