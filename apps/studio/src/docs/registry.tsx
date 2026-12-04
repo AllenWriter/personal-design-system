@@ -9,7 +9,7 @@ import { ArrowRight, NotebookPen, Sparkles } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { content } from "../site/content.js";
 import { useLang, type L, type T } from "../site/i18n.js";
-import { CeramicOrb, CoinStack, Globe, PortfolioBars } from "../site/three-lazy.js";
+import { CardStack, CeramicOrb, CoinStack, GlassOrb, Globe, IridescentKnot, PortfolioBars, VolSurface } from "../site/three-lazy.js";
 
 export type Group = "effects" | "editorial" | "finance" | "app" | "three";
 export interface Prop { name: string; type: string; def?: string; desc: L }
@@ -479,6 +479,39 @@ const board = {
     summary: ["Holdings as glazed blocks: height is weight and color is today's move. Hover a block for its numbers.", "以釉面方块展示持仓：高度是权重，颜色是今日涨跌。悬停查看数字。"],
     height: 400, demo: () => <div className="h-full w-full"><PortfolioBars /></div>,
     code: `<PortfolioBars data={[{ symbol: "AAPL", weight: 0.22, change: 0.034 }]} />`,
+  },
+  {
+    id: "glass-orb", name: ["Glass orb", "玻璃折射"], group: "three", origin: ["Three.js · drei MeshTransmissionMaterial", "Three.js · drei MeshTransmissionMaterial"],
+    summary: ["Refracting glass with chromatic aberration over a turning ring of the accent, green and red. Leans toward the pointer.", "带色散的折射玻璃，背后是强调色、绿、红组成的旋转光环，会朝指针方向倾斜。"],
+    height: 420, demo: () => <div className="h-full w-full"><GlassOrb /></div>,
+    code: `import { GlassOrb } from "@astrafoundry/fx/three";
+
+<GlassOrb shape="knot" />`,
+    props: [{ name: "shape", type: '"knot" | "sphere" | "torus"', def: '"knot"', desc: ["The glass body.", "玻璃的形状。"] }],
+  },
+  {
+    id: "iridescent-knot", name: ["Iridescent knot", "虹彩扭结"], group: "three", origin: ["Three.js · MeshPhysicalMaterial", "Three.js · MeshPhysicalMaterial"],
+    summary: ["Metal under a thin film whose color turns with the view angle, tinted by the palette's accent.", "金属覆一层薄膜，颜色随视角流转，底色取主题强调色。"],
+    height: 380, demo: () => <div className="h-full w-full"><IridescentKnot /></div>,
+    code: `<IridescentKnot p={2} q={3} />`,
+    props: [
+      { name: "p", type: "number", def: "2", desc: ["Times the knot winds around its axis.", "绕轴缠绕的次数。"] },
+      { name: "q", type: "number", def: "3", desc: ["Times it winds through its hole.", "穿过中心孔的次数。"] },
+    ],
+  },
+  {
+    id: "card-stack", name: ["Quote card stack", "行情卡片堆"], group: "three", origin: ["Three.js · CanvasTexture + RoundedBox", "Three.js · CanvasTexture + RoundedBox"],
+    summary: ["Clearcoat cards whose faces are drawn live with a price line in the accent. Hover to fan them out.", "清漆质感的卡片，卡面实时绘制价格曲线，颜色跟随强调色。悬停展开。"],
+    height: 360, demo: () => <div className="h-full w-full"><CardStack /></div>,
+    code: `<CardStack symbols={["NVDA", "AAPL", "TSLA", "MSFT"]} />`,
+    props: [{ name: "symbols", type: "string[]", def: "4 symbols", desc: ["One card per symbol, front to back.", "每个代码一张卡，从前到后。"] }],
+  },
+  {
+    id: "vol-surface", name: ["Volatility surface", "波动率曲面"], group: "three", origin: ["Three.js · vertex colors", "Three.js · 顶点着色"],
+    summary: ["Implied volatility by strike and expiry: the smile, the downside skew and how both flatten with time.", "按行权价和到期日展开的隐含波动率：微笑、下行偏斜，以及二者如何随时间变平。"],
+    height: 400, demo: () => <div className="h-full w-full"><VolSurface /></div>,
+    code: `<VolSurface live />`,
+    props: [{ name: "live", type: "boolean", def: "true", desc: ["Let the surface breathe.", "让曲面缓慢起伏。"] }],
   },
 ];
 

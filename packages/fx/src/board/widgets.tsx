@@ -38,8 +38,8 @@ export function StockCard({ config, className }: { config: StockCardConfig; clas
   if (config.display_mode === "compact")
     return (
       <WidgetFrame className={className}>
-        <div className="flex h-full items-center justify-between gap-3">
-          <div><div className="font-mono text-sm font-semibold">{config.symbol}</div><div className="font-mono text-xs tabular-nums text-muted-foreground">{q.last.toFixed(2)}</div></div>
+        <div className="flex h-full flex-wrap content-center items-center justify-between gap-x-3 gap-y-1">
+          <div className="min-w-0"><div className="font-mono text-sm font-semibold">{config.symbol}</div><div className="font-mono text-xs tabular-nums text-muted-foreground">{q.last.toFixed(2)}</div></div>
           <Delta value={q.change} />
         </div>
       </WidgetFrame>
@@ -82,10 +82,13 @@ export function MarketOverview({ config, className }: { config: MarketOverviewCo
       {config.indices.map((s) => {
         const q = quote(s);
         return (
-          <div key={s} className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-2">
-            <div><div className="font-mono text-xs font-semibold">{s}</div><div className="font-mono text-xs tabular-nums text-muted-foreground">{q.last.toFixed(2)}</div></div>
-            <Sparkline data={q.series} width={70} height={22} area={false} />
-            <Delta value={q.change} />
+          // The sparkline takes what room is left and steps aside when a tile is narrow.
+          <div key={s} className="@container min-w-0 rounded-2xl border border-border bg-card px-4 py-2">
+            <div className="flex h-full items-center gap-3">
+              <div className="shrink-0"><div className="font-mono text-xs font-semibold">{s}</div><div className="font-mono text-xs tabular-nums text-muted-foreground">{q.last.toFixed(2)}</div></div>
+              <div className="hidden min-w-0 flex-1 @[13rem]:block"><Sparkline data={q.series} width={120} height={22} area={false} className="h-[22px] w-full" /></div>
+              <Delta value={q.change} className="ml-auto" />
+            </div>
           </div>
         );
       })}
@@ -103,13 +106,13 @@ export function Watchlist({ config, className, title }: { config: WatchlistConfi
   return (
     <WidgetFrame className={className} title={title ?? t.watchlist}
       aside={<button onClick={() => setSortBy(sortBy === "change" ? "symbol" : "change")} className="rounded-full px-2 py-0.5 text-xs text-muted-foreground outline-none hover:bg-flat-face-hover focus-visible:ring-2 focus-visible:ring-ring">{sortBy === "change" ? t.sortChange : t.sortAZ}</button>}>
-      <ul className="h-full divide-y divide-border overflow-y-auto">
+      <ul className="@container h-full divide-y divide-border overflow-y-auto">
         {rows.map((r) => (
-          <li key={r.s} className="flex items-center justify-between gap-3 py-2">
-            <span className="w-14 font-mono text-sm font-medium">{r.s}</span>
-            <Sparkline data={r.series} width={90} height={22} area={false} />
-            <span className="w-16 text-right font-mono text-xs tabular-nums">{r.last.toFixed(2)}</span>
-            {config.showChange !== false ? <Delta value={r.change} className="w-16 justify-end" /> : null}
+          <li key={r.s} className="flex items-center gap-3 py-2">
+            <span className="w-14 shrink-0 font-mono text-sm font-medium">{r.s}</span>
+            <span className="hidden min-w-0 flex-1 @[18rem]:block"><Sparkline data={r.series} width={90} height={22} area={false} className="h-[22px] w-full" /></span>
+            <span className="ml-auto shrink-0 text-right font-mono text-xs tabular-nums">{r.last.toFixed(2)}</span>
+            {config.showChange !== false ? <Delta value={r.change} className="w-[4.5rem] justify-end" /> : null}
           </li>
         ))}
       </ul>

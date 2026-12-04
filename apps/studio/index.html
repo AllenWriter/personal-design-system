@@ -13,6 +13,10 @@
         var t = localStorage.getItem("fx-theme");
         var dark = t ? t === "dark" : true;
         if (dark) document.documentElement.classList.add("dark");
+        var p = localStorage.getItem("jds-palette") || "jens";
+        if (p !== "sunbeam") document.documentElement.dataset.palette = p;
+        var h = localStorage.getItem("jds-hue");
+        if (p === "hue" && h) document.documentElement.style.setProperty("--jds-hue", h);
       } catch (e) {}
     </script>
   </head>
