@@ -113,7 +113,7 @@ function Hero() {
           </div>
         </div>
         <div className="relative">
-          <div className="dark relative aspect-[5/4] overflow-hidden rounded-stage border border-border bg-background">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-stage border border-border bg-background">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,color-mix(in_oklab,var(--fx-sun)_18%,transparent),transparent_60%)]" />
             <Globe />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4"><TickerStrip symbols={["AAPL", "NVDA", "TSLA", "MSFT", "AMZN", "GOOGL"]} sparkline={false} /></div>

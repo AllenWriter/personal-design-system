@@ -1,6 +1,8 @@
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
+import { cn } from "../lib/cn.js";
+import { LAND_H, LAND_MASK, LAND_W } from "./land-mask.js";
 import { Stage } from "./stage.js";
 
 export interface City { name: string; lat: number; lng: number }
@@ -58,60 +60,105 @@ function Ring({ city }: { city: City }) {
   });
   return (
     <group position={pos} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), pos.clone().normalize())}>
-      <mesh><circleGeometry args={[0.012, 16]} /><meshBasicMaterial color="#2fd47f" /></mesh>
-      <mesh ref={ref}><ringGeometry args={[0.8, 1, 32]} /><meshBasicMaterial color="#2fd47f" transparent side={THREE.DoubleSide} /></mesh>
+      <mesh><circleGeometry args={[0.012, 16]} /><meshBasicMaterial color="#22c27a" /></mesh>
+      <mesh ref={ref}><ringGeometry args={[0.8, 1, 32]} /><meshBasicMaterial color="#22c27a" transparent side={THREE.DoubleSide} /></mesh>
     </group>
   );
 }
 
-function GlobeBody({ dots = 4200, speed = 0.08 }: { dots?: number; speed?: number }) {
+let landBits: Uint8Array | null = null;
+function isLand(lat: number, lng: number) {
+  if (!landBits) landBits = Uint8Array.from(atob(LAND_MASK), (c) => c.charCodeAt(0));
+  const x = Math.min(LAND_W - 1, Math.floor(lng + 180)), y = Math.min(LAND_H - 1, Math.floor(90 - lat));
+  const i = y * LAND_W + x;
+  return (landBits[i >> 3]! & (1 << (i & 7))) !== 0;
+}
+
+type Tone = "dark" | "light";
+const TONES = {
+  dark: { ocean: "#08142a", glowOcean: 0.0, land: "#8db4ff", landOpacity: 0.95, landSize: 0.012, glow: "vec3(0.25,0.55,1.0)", glowPower: 1.0 },
+  light: { ocean: "#d2e3ff", glowOcean: 0.8, land: "#1d4fd8", landOpacity: 1, landSize: 0.014, glow: "vec3(0.35,0.62,1.0)", glowPower: 0.7 },
+} as const;
+
+/** Dark when the globe sits inside a `.dark` element; follows theme switches. */
+function useTone(ref: RefObject<HTMLElement | null>, forced?: Tone): Tone {
+  const [tone, setTone] = useState<Tone>(forced ?? "dark");
+  useEffect(() => {
+    if (forced) return setTone(forced);
+    const read = () => setTone(ref.current?.closest(".dark") ? "dark" : "light");
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
+  }, [ref, forced]);
+  return tone;
+}
+
+function GlobeBody({ dots = 26000, speed = 0.08, tone }: { dots?: number; speed?: number; tone: Tone }) {
   const g = useRef<THREE.Group>(null);
+  const c = TONES[tone];
+  // Even points over the sphere (Fibonacci lattice); keep the ones on land.
   const points = useMemo(() => {
-    const pos = new Float32Array(dots * 3);
+    const out: number[] = [];
     const golden = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < dots; i++) {
       const y = 1 - (i / (dots - 1)) * 2;
       const r = Math.sqrt(1 - y * y);
       const t = golden * i;
-      pos.set([Math.cos(t) * r * 1.001, y * 1.001, Math.sin(t) * r * 1.001], i * 3);
+      const x = Math.cos(t) * r, z = Math.sin(t) * r;
+      const lat = 90 - (Math.acos(y) * 180) / Math.PI;
+      let lng = (Math.atan2(z, -x) * 180) / Math.PI - 180;
+      if (lng < -180) lng += 360;
+      if (isLand(lat, lng)) out.push(x * 1.002, y * 1.002, z * 1.002);
     }
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(out), 3));
     return geo;
   }, [dots]);
   const arcs = useMemo(() => {
     const pairs: [number, number][] = [[0, 1], [1, 2], [0, 10], [10, 5], [5, 3], [3, 4], [4, 6], [6, 7], [7, 1], [0, 8], [6, 9], [2, 3]];
-    return pairs.map(([a, b], i) => ({ a: EXCHANGES[a]!, b: EXCHANGES[b]!, color: i % 3 ? "#2fd47f" : "#ff4d5e", speed: 0.35 + (i % 4) * 0.08 }));
+    return pairs.map(([a, b], i) => ({ a: EXCHANGES[a]!, b: EXCHANGES[b]!, color: i % 3 ? "#22c27a" : "#f0435a", speed: 0.35 + (i % 4) * 0.08 }));
   }, []);
   useFrame((_, dt) => { if (g.current) g.current.rotation.y += dt * speed; });
   return (
     <group ref={g} rotation={[0.35, -1.2, 0]}>
       <mesh>
         <sphereGeometry args={[0.995, 64, 64]} />
-        <meshPhysicalMaterial color="#060a14" roughness={0.55} metalness={0.2} clearcoat={0.6} />
+        <meshPhysicalMaterial color={c.ocean} emissive={c.ocean} emissiveIntensity={c.glowOcean} roughness={0.6} metalness={0.1} clearcoat={0.5} />
       </mesh>
       <points geometry={points}>
-        <pointsMaterial size={0.012} color="#51627f" sizeAttenuation transparent opacity={0.8} />
+        <pointsMaterial size={c.landSize} color={c.land} sizeAttenuation transparent opacity={c.landOpacity} />
       </points>
       <mesh scale={1.12}>
         <sphereGeometry args={[1, 48, 48]} />
-        <shaderMaterial transparent side={THREE.BackSide} depthWrite={false}
+        <shaderMaterial key={tone} transparent side={THREE.BackSide} depthWrite={false}
           vertexShader={`varying vec3 vN; void main(){ vN = normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);} `}
-          fragmentShader={`varying vec3 vN; void main(){ float i = pow(0.72 - dot(vN, vec3(0,0,1.0)), 3.0); gl_FragColor = vec4(0.25,0.55,1.0,1.0)*i; }`} />
+          fragmentShader={`varying vec3 vN; void main(){ float i = pow(0.72 - dot(vN, vec3(0,0,1.0)), 3.0) * ${c.glowPower.toFixed(2)}; gl_FragColor = vec4(${c.glow}, i); }`} />
       </mesh>
-      {EXCHANGES.map((c) => <Ring key={c.name} city={c} />)}
+      {EXCHANGES.map((city) => <Ring key={city.name} city={city} />)}
       {arcs.map((a, i) => <Arc key={i} {...a} />)}
     </group>
   );
 }
 
-export interface GlobeProps { className?: string; speed?: number; dots?: number }
+export interface GlobeProps {
+  className?: string;
+  speed?: number;
+  /** Lattice points tried over the whole sphere; about 29% land. */
+  dots?: number;
+  /** Colors for a dark or light page. Leave out to follow the nearest `.dark`. */
+  tone?: Tone;
+}
 
-/** A dotted globe with the world's big exchanges and trades arcing between them. */
-export function Globe({ className, speed, dots }: GlobeProps) {
+/** A dotted Earth (continents from Natural Earth) with the big exchanges and trades arcing between them. */
+export function Globe({ className, speed, dots, tone }: GlobeProps) {
+  const box = useRef<HTMLDivElement>(null);
+  const t = useTone(box, tone);
   return (
-    <Stage className={className} camera={{ position: [0, 0, 3.9], fov: 42 }} shadowY={false} studio={false}>
-      <GlobeBody speed={speed} dots={dots} />
-    </Stage>
+    <div ref={box} className={cn("h-full w-full", className)}>
+      <Stage camera={{ position: [0, 0, 3.9], fov: 42 }} shadowY={false} studio={false}>
+        <GlobeBody speed={speed} dots={dots} tone={t} />
+      </Stage>
+    </div>
   );
 }

@@ -18,7 +18,7 @@ function MnLogo() {
     <span className="inline-flex items-center gap-2 whitespace-nowrap font-display text-xl">
       <span className="grid size-7 place-items-center rounded-lg bg-foreground text-sm font-semibold text-background">M</span>
       Money New
-      <span className="rounded-full bg-fx-sun px-2 py-0.5 font-sans text-[11px] font-medium text-[var(--ink-900)]">Beta</span>
+      <span className="rounded-full bg-fx-sun px-2 py-0.5 font-sans text-[11px] font-medium text-[var(--fx-on-sun)]">Beta</span>
     </span>
   );
 }
@@ -144,7 +144,7 @@ function Dashboard() {
           const Icon = I as typeof Home;
           return <div key={l as string} className={`flex items-center gap-3 rounded-xl px-3 py-2 ${i === 3 ? "bg-flat-face-pressed text-foreground" : "text-muted-foreground"}`}><Icon className="size-4" />{l as string}</div>;
         })}
-        <div className="mt-auto rounded-2xl bg-fx-sun p-4 text-[var(--ink-900)]"><div className="font-display text-lg">{t("Go Pro", "升级 Pro")}</div><p className="mt-1 text-xs opacity-80">{t("Option cards and AI analysis.", "期权卡片和 AI 分析。")}</p></div>
+        <div className="mt-auto rounded-2xl bg-fx-sun p-4 text-[var(--fx-on-sun)]"><div className="font-display text-lg">{t("Go Pro", "升级 Pro")}</div><p className="mt-1 text-xs opacity-80">{t("Option cards and AI analysis.", "期权卡片和 AI 分析。")}</p></div>
       </aside>
       <main className="min-w-0 space-y-4 p-6">
         <div className="flex items-center justify-between">
@@ -280,7 +280,7 @@ function AppBoard() {
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-5">
         <MnLogo />
         <div className="flex items-center gap-1 text-sm text-muted-foreground">{[t("Boards", "看板"), t("Notes", "笔记"), t("Learn", "学习"), t("Explore", "探索")].map((l, i) => <span key={l} className={`rounded-xl px-3 py-1.5 ${i === 0 ? "bg-flat-face-pressed text-foreground" : ""}`}>{l}</span>)}</div>
-        <span className="grid size-8 place-items-center rounded-full bg-fx-sun font-display text-sm text-[var(--ink-900)]">K</span>
+        <span className="grid size-8 place-items-center rounded-full bg-fx-sun font-display text-sm text-[var(--fx-on-sun)]">K</span>
       </div>
       <div className="flex min-h-0 flex-1">
         <BoardSidebar boards={boards} selected={sel} onSelect={setSel}

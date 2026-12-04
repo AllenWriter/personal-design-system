@@ -39,7 +39,7 @@ export function Keyboard({ typing = "BUY NVDA", className }: KeyboardProps) {
                   "grid h-7 min-w-0 place-items-center rounded-md text-[9px] font-medium transition-all duration-150",
                   "border border-[color-mix(in_oklab,var(--foreground)_10%,transparent)] bg-card text-muted-foreground",
                   "shadow-[0_1px_0_color-mix(in_oklab,var(--foreground)_14%,transparent),inset_0_1px_0_rgb(255_255_255/0.5)]",
-                  down && "translate-y-px bg-fx-sun text-[var(--ink-900)] shadow-none",
+                  down && "translate-y-px bg-fx-sun text-[var(--fx-on-sun)] shadow-none",
                 )}
               >
                 {k}

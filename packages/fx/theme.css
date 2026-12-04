@@ -1,10 +1,14 @@
 /*
- * Jens' theme: Sunbeam's structure in blue-black, with green and red.
+ * Jens' theme: blue and white by day, blue-black by night; green and red for
+ * the market.
  *
  * Sunbeam derives its semantic colors from two scales, ink and yellow. This
- * file re-tints ink to a cool blue-black and turns the one accent (Sunbeam's
- * "yellow" slot) into market green; red is the second accent and the color of
- * a fall. Values that Sunbeam writes as warm literals are restated cool here.
+ * file re-tints ink cool. Sunbeam's one accent (the "yellow" slot) is blue in
+ * light mode and market green in dark mode; green and red always mean rise
+ * and fall. Values that Sunbeam writes as warm literals are restated cool.
+ *
+ * A custom property that refers to another resolves where it is declared, so
+ * everything that follows the accent is declared again under .dark.
  * Import after Sunbeam's styles.css (styles.css in this package does).
  */
 :root,
@@ -19,12 +23,31 @@
   --ink-700: hsl(222 23% 18%);
   --ink-800: hsl(223 32% 11%);
   --ink-900: hsl(224 44% 6%);
-  --yellow-100: hsl(150 70% 91%);
-  --yellow-300: hsl(152 62% 64%);
-  --yellow-500: hsl(152 66% 44%);
-  --yellow-700: hsl(156 72% 24%);
-  --red-500: hsl(354 82% 58%);
-  --blue-500: hsl(216 92% 60%);
+  /* Accent: blue by day. */
+  --yellow-100: hsl(214 100% 94%);
+  --yellow-300: hsl(214 95% 72%);
+  --yellow-500: hsl(219 88% 52%);
+  --yellow-700: hsl(222 80% 36%);
+  --green-500: hsl(152 66% 38%);
+  --red-500: hsl(354 82% 56%);
+  --blue-500: hsl(216 92% 56%);
+
+  /* Blue-white surfaces with navy ink. */
+  --background: hsl(214 70% 98%);
+  --foreground: hsl(222 58% 14%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(222 58% 14%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(222 58% 14%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(214 60% 94%);
+  --secondary-foreground: hsl(222 50% 26%);
+  --muted: hsl(214 60% 94%);
+  --muted-foreground: hsl(218 26% 42%);
+  --accent: var(--yellow-100);
+  --accent-foreground: var(--yellow-700);
+  --border: hsl(214 48% 89%);
+  --input: hsl(214 48% 89%);
 
   --substrate: hsl(224 44% 3.5%);
   --substrate-surface: hsl(223 36% 7.5%);
@@ -33,11 +56,11 @@
   --substrate-edge: hsl(222 22% 20%);
   --substrate-tint: hsl(216 40% 78% / 0.4);
   --substrate-tint-muted: hsl(216 30% 94% / 0.72);
-  --success: var(--yellow-500);
+  --success: var(--green-500);
   --danger: var(--red-500);
   --info: var(--blue-500);
-  --canvas: hsl(216 30% 95%);
-  --canvas-dot: hsl(218 18% 78%);
+  --canvas: hsl(214 60% 95.5%);
+  --canvas-dot: hsl(214 38% 80%);
   --scrim: hsl(224 44% 6%);
   --shadow-1: 0 1px 0 rgb(8 14 30 / 0.04), 0 1px 2px rgb(8 14 30 / 0.06);
   --shadow-2: 0 1px 0 rgb(8 14 30 / 0.04), 0 4px 10px -2px rgb(8 14 30 / 0.09);
@@ -52,9 +75,9 @@
   --raised-edge: rgb(8 14 30 / 0.09);
   --raised-shadow: 0 1px 1px rgb(8 14 30 / 0.04), 0 2px 6px -1px rgb(8 14 30 / 0.09);
   --raised-shadow-pressed: 0 1px 1px rgb(8 14 30 / 0.04);
-  --raised-primary-from: hsl(152 62% 52%);
-  --raised-primary-to: hsl(152 68% 41%);
-  --raised-primary-edge: rgb(0 70 35 / 0.22);
+  --raised-primary-from: hsl(216 92% 60%);
+  --raised-primary-to: hsl(220 86% 50%);
+  --raised-primary-edge: rgb(10 40 120 / 0.25);
   --panel-face-from: hsl(216 30% 98%);
   --panel-face-to: hsl(216 22% 96%);
   --panel-edge: rgb(8 14 30 / 0.08);
@@ -68,6 +91,22 @@
 }
 
 .dark {
+  /* Accent: market green by night. */
+  --yellow-100: hsl(150 70% 91%);
+  --yellow-300: hsl(152 62% 64%);
+  --yellow-500: hsl(152 66% 44%);
+  --yellow-700: hsl(156 72% 24%);
+  --primary: var(--yellow-500);
+  --primary-foreground: var(--ink-900);
+  --ring: var(--yellow-500);
+  --success: var(--yellow-500);
+  --raised-primary-from: hsl(152 62% 52%);
+  --raised-primary-to: hsl(152 68% 41%);
+  --raised-primary-edge: rgb(0 70 35 / 0.22);
+  --foreground: var(--ink-50);
+  --card-foreground: var(--ink-50);
+  --popover-foreground: var(--ink-50);
+  --secondary-foreground: var(--ink-50);
   --background: hsl(224 48% 4%);
   --card: hsl(223 36% 8%);
   --popover: hsl(223 34% 9%);

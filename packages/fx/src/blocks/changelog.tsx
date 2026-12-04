@@ -13,7 +13,7 @@ export const SAMPLE_RELEASES: Release[] = [
   { version: "0.7.0", date: "Nov 8", kind: "New", title: "Public beta", notes: ["Stocks, forex and crypto on one board.", "Quotes arrive fifteen minutes delayed."] },
 ];
 const KIND: Record<Release["kind"], string> = {
-  New: "bg-fx-sun text-[var(--ink-900)]",
+  New: "bg-fx-sun text-[var(--fx-on-sun)]",
   Improved: "bg-fx-sky/20 text-fx-sky",
   Fixed: "bg-fx-leaf/20 text-fx-leaf",
 };

@@ -445,8 +445,8 @@ const board = {
   // ——— 3D ———
   {
     id: "globe", name: ["Market globe", "市场地球"], group: "three", origin: ["After Aceternity · GitHub Globe; Three.js", "参考 Aceternity · GitHub Globe；Three.js"],
-    summary: ["A dotted globe with eleven exchanges pulsing and trades arcing between them. Arcs are a custom shader; the rim light is a back-face fresnel.", "点阵地球上，十一个交易所在脉动，交易以弧线在它们之间飞行。弧线是自定义着色器，边缘光是背面菲涅尔。"],
-    height: 420, dark: true, demo: () => <div className="h-full w-full"><Globe /></div>,
+    summary: ["A dotted Earth: continents drawn from Natural Earth land data, eleven exchanges pulsing and trades arcing between them. Blue on white by day, light blue on navy by night.", "点阵地球：大陆轮廓来自 Natural Earth 陆地数据，十一个交易所在脉动，交易以弧线在它们之间飞行。白天是白底蓝点，夜间是深蓝底浅蓝点。"],
+    height: 420, demo: () => <div className="h-full w-full"><Globe /></div>,
     code: `import { Globe } from "@astrafoundry/fx/three";
 
 <div className="h-[420px]">
@@ -454,7 +454,8 @@ const board = {
 </div>`,
     props: [
       { name: "speed", type: "number", def: "0.08", desc: ["Turns per second, in radians.", "每秒旋转的弧度。"] },
-      { name: "dots", type: "number", def: "4200", desc: ["Dots on the sphere.", "球面上的点数。"] },
+      { name: "dots", type: "number", def: "26000", desc: ["Lattice points tried over the sphere; about 29% land on a continent and are drawn.", "在球面上取样的点数，约 29% 落在陆地上并被绘制。"] },
+      { name: "tone", type: '"dark" | "light"', desc: ["Colors for a dark or light page. Leave out to follow the nearest .dark.", "按深色或浅色页面配色。不传则跟随最近的 .dark。"] },
     ],
   },
   {

@@ -26,7 +26,7 @@ export function QuoteMarquee({ items, duration = 40, reverse, className }: Quote
         <li key={i} className="w-[22rem] max-w-[80vw] shrink-0 rounded-3xl border border-border bg-card p-5">
           <blockquote className="text-[15px] leading-relaxed text-foreground">“{q.quote}”</blockquote>
           <div className="mt-4 flex items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-full bg-fx-sun/80 font-display text-sm" style={{ color: "var(--ink-900)" }}>
+            <span className="grid size-9 place-items-center rounded-full bg-fx-sun/80 font-display text-sm" style={{ color: "var(--fx-on-sun)" }}>
               {q.name.slice(0, 1)}
             </span>
             <div className="text-sm leading-tight">
