@@ -6,15 +6,15 @@
     <title>Jens' Design System</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
     <meta name="description" content="Jens' Design System: effects, editorial blocks, finance parts and 3D assets on the Sunbeam design system, with a design canvas built from them." />
     <script>
       try {
         var t = localStorage.getItem("fx-theme");
-        var dark = t ? t === "dark" : true;
+        var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
         if (dark) document.documentElement.classList.add("dark");
         var p = localStorage.getItem("jds-palette");
-        if (p !== "blue" && p !== "green" && p !== "amber") p = "blue";
+        if (p !== "blue" && p !== "green" && p !== "fintech") p = "amber";
         if (p !== "amber") document.documentElement.dataset.palette = p;
       } catch (e) {}
     </script>

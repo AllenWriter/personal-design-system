@@ -8,7 +8,7 @@ import { ArrowRight, Bell, BookOpen, ChartCandlestick, Home, LayoutGrid, Noteboo
 import { useMemo, useRef, useState } from "react";
 import { content } from "../site/content.js";
 import { useLang, type T } from "../site/i18n.js";
-import { CardStack, CeramicOrb, CoinStack, GlassOrb, Globe, IridescentKnot, PortfolioBars, VolSurface } from "../site/three-lazy.js";
+import { CeramicOrb, CoinStack, Globe, PortfolioBars } from "../site/three-lazy.js";
 import type { Board } from "./engine.js";
 
 const SYMBOLS = ["AAPL", "TSLA", "NVDA", "MSFT", "GOOGL", "AMZN", "META", "BRK.B"];
@@ -267,28 +267,6 @@ function Specimens() {
   );
 }
 
-function Materials() {
-  const { t } = useLang();
-  const cell = (title: string, sub: string, node: React.ReactNode) => (
-    <div className="relative overflow-hidden rounded-[28px] border border-border bg-card">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_45%,color-mix(in_oklab,var(--primary)_18%,transparent),transparent_70%)]" />
-      <div className="relative h-[330px]">{node}</div>
-      <div className="relative border-t border-border px-5 py-3"><div className="font-display text-xl">{title}</div><div className="text-xs text-muted-foreground">{sub}</div></div>
-    </div>
-  );
-  return (
-    <div className="space-y-6 bg-background p-10">
-      <div className="flex items-end justify-between"><div><div className="font-mono text-xs text-muted-foreground">{t("3D · materials", "3D · 材质")}</div><h2 className="mt-2 font-display text-5xl font-medium tracking-tight">{t("Materials you can touch.", "看得见质感的 3D。")}</h2></div><span className="font-mono text-xs text-muted-foreground">@astrafoundry/fx/three</span></div>
-      <div className="grid grid-cols-2 gap-4">
-        {cell(t("Glass", "玻璃"), t("Transmission, chromatic aberration", "透射、色散"), <GlassOrb />)}
-        {cell(t("Iridescent metal", "虹彩金属"), t("Thin-film sheen over metal", "金属上的薄膜虹彩"), <IridescentKnot />)}
-        {cell(t("Clearcoat cards", "清漆卡片"), t("Hover to fan out", "悬停展开"), <CardStack />)}
-        {cell(t("Volatility surface", "波动率曲面"), t("Strike × expiry", "行权价 × 到期日"), <VolSurface />)}
-      </div>
-    </div>
-  );
-}
-
 function AppBoard() {
   const { t, lang } = useLang();
   const c = content(lang);
@@ -326,7 +304,6 @@ export const boardsFor = (t: T): Board[] => [
   { id: "pro", name: t("Mobile · Pro", "移动端 · Pro"), x: 3830, y: 0, w: 390, h: 844, dark: true, render: () => <MobilePro /> },
   { id: "journal", name: t("Journal · Index", "期刊 · 索引"), note: t("Poster + filterable index", "海报 + 可筛选索引"), x: 3360, y: 1100, w: 1280, render: () => <Journal /> },
   { id: "app", name: t("Money New · App board", "Money New · 应用看板"), note: t("From the app’s CanvasConfig", "来自应用的 CanvasConfig"), x: 4880, y: 1660, w: 1440, h: 860, render: () => <AppBoard /> },
-  { id: "materials", name: t("3D · Materials", "3D · 材质"), note: t("Glass, metal, cards, surface", "玻璃、金属、卡片、曲面"), x: 6560, y: 0, w: 1200, dark: true, render: () => <Materials /> },
   { id: "specimens", name: t("Specimens", "组件样本"), note: t("Every part, alone", "每个组件，单独陈列"), x: 4880, y: 0, w: 1100, render: () => <Specimens /> },
 ];
 

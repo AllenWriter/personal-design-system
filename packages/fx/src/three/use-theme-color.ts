@@ -1,24 +1,40 @@
 import { useEffect, useRef, useState } from "react";
 
+const WATCH = { attributes: true, attributeFilter: ["class", "style", "data-palette", "lang"] };
+
 /**
- * A CSS color variable read at an element, as `rgb(...)` that Three.js can
- * parse. Re-reads when the page's theme, palette or hue changes, so a scene
- * takes the accent the person picked.
+ * CSS color variables read at an element, as `rgb(...)` strings that
+ * Three.js can parse. Re-reads when the page's theme or palette changes, so
+ * scenes take the palette's colors (and a `.dark` around them).
  */
-export function useThemeColor(variable: string, fallback: string) {
+export function useThemeColors<K extends string>(vars: Record<K, string>, fallback: string) {
   const ref = useRef<HTMLDivElement>(null);
-  const [color, setColor] = useState(fallback);
+  const key = Object.values(vars).join("|");
+  const [colors, setColors] = useState(() => Object.fromEntries(Object.keys(vars).map((k) => [k, fallback])) as Record<K, string>);
   useEffect(() => {
     const host = ref.current;
     if (!host) return;
     const probe = document.createElement("span");
-    probe.style.cssText = `position:absolute;visibility:hidden;color:var(${variable}, ${fallback})`;
+    probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none";
     host.appendChild(probe);
-    const read = () => setColor(getComputedStyle(probe).color || fallback);
+    const read = () => {
+      const out = {} as Record<K, string>;
+      for (const [k, v] of Object.entries(vars) as [K, string][]) {
+        probe.style.color = `var(${v}, ${fallback})`;
+        out[k] = getComputedStyle(probe).color || fallback;
+      }
+      setColors((prev) => (Object.keys(out).every((k) => prev[k as K] === out[k as K]) ? prev : out));
+    };
     read();
     const mo = new MutationObserver(read);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-palette"] });
+    mo.observe(document.documentElement, WATCH);
     return () => { mo.disconnect(); probe.remove(); };
-  }, [variable, fallback]);
-  return [ref, color] as const;
+  }, [key, fallback]); // eslint-disable-line react-hooks/exhaustive-deps
+  return [ref, colors] as const;
+}
+
+/** One CSS color variable; see useThemeColors. */
+export function useThemeColor(variable: string, fallback: string) {
+  const [ref, c] = useThemeColors({ c: variable }, fallback);
+  return [ref, c.c] as const;
 }

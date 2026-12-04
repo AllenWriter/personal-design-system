@@ -14,6 +14,7 @@
  *   (none)   "amber": Sunbeam as it ships, warm ink and amber.
  *   "blue"   blue-white-red: cool ink, blue accent, red highlight.
  *   "green"  ink green: cool ink, a deep green accent.
+ *   "fintech" monochrome with an indigo signal, grotesk type, tighter radii.
  * The blocks below hold the blue palette; green overrides only its accent.
  */
 /* Cool ink and the market colors, in both modes. */
@@ -188,4 +189,153 @@
   --yellow-700: hsl(158 60% 22%);
   --primary: var(--yellow-500);
   --ring: var(--yellow-500);
+}
+
+/*
+ * Fintech: monochrome surfaces, black (by night, white) buttons, one indigo
+ * signal; set in a tight grotesk. After the payments and savings sites of the
+ * last few years: hairlines, quiet greys, numbers first.
+ */
+[data-palette="fintech"] {
+  --ink-50: hsl(240 5% 97%);
+  --ink-100: hsl(240 5% 92%);
+  --ink-200: hsl(240 5% 85%);
+  --ink-300: hsl(240 5% 70%);
+  --ink-400: hsl(240 5% 55%);
+  --ink-500: hsl(240 5% 40%);
+  --ink-600: hsl(240 5% 28%);
+  --ink-700: hsl(240 5% 18%);
+  --ink-800: hsl(240 5% 11%);
+  --ink-900: hsl(240 5% 6%);
+  --green-500: hsl(152 66% 36%);
+  --red-500: hsl(354 82% 56%);
+  --blue-500: hsl(244 82% 60%);
+  --danger: var(--red-500);
+  --info: var(--blue-500);
+  --font-latin-display: "Inter Tight";
+  --font-latin-sans: "Geist";
+  --font-latin-mono: "Geist Mono";
+  --radius-3xl: 20px;
+  --radius-tile: 22px;
+  --radius-stage: 30px;
+}
+[data-palette="fintech"]:lang(zh),
+[data-palette="fintech"] :lang(zh) {
+  --font-stack-display: "Inter Tight", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+}
+[data-palette="fintech"]:not(.dark) {
+
+  --background: hsl(240 5% 98%);
+  --foreground: hsl(240 5% 14%);
+  --card: hsl(240 0% 100%);
+  --card-foreground: hsl(240 5% 14%);
+  --popover: hsl(240 0% 100%);
+  --popover-foreground: hsl(240 5% 14%);
+  --secondary: hsl(240 5% 94%);
+  --secondary-foreground: hsl(240 5% 26%);
+  --muted: hsl(240 5% 94%);
+  --muted-foreground: hsl(240 5% 42%);
+  --border: hsl(240 5% 89%);
+  --input: hsl(240 5% 89%);
+
+  --substrate: hsl(240 5% 3.5%);
+  --substrate-surface: hsl(240 5% 7.5%);
+  --substrate-raised: hsl(240 5% 10.5%);
+  --substrate-line: hsl(240 5% 15%);
+  --substrate-edge: hsl(240 5% 20%);
+  --substrate-tint: hsl(240 5% 78% / 0.4);
+  --substrate-tint-muted: hsl(240 5% 94% / 0.72);
+  --canvas: hsl(240 5% 95.5%);
+  --canvas-dot: hsl(240 5% 80%);
+  --scrim: hsl(240 5% 6%);
+  --shadow-1: 0 1px 0 rgb(10 10 14 / 0.04), 0 1px 2px rgb(10 10 14 / 0.06);
+  --shadow-2: 0 1px 0 rgb(10 10 14 / 0.04), 0 4px 10px -2px rgb(10 10 14 / 0.09);
+  --shadow-3: 0 2px 0 rgb(10 10 14 / 0.04), 0 10px 24px -4px rgb(10 10 14 / 0.12);
+  --shadow-4: 0 4px 0 rgb(10 10 14 / 0.04), 0 20px 48px -8px rgb(10 10 14 / 0.16);
+  --shadow-5: 0 8px 0 rgb(10 10 14 / 0.04), 0 32px 64px -12px rgb(10 10 14 / 0.22);
+  --flat-face: rgb(10 10 14 / 0.05);
+  --flat-face-hover: rgb(10 10 14 / 0.08);
+  --flat-face-pressed: rgb(10 10 14 / 0.11);
+  --raised-face-to: hsl(240 5% 95%);
+  --raised-face-pressed: hsl(240 5% 93%);
+  --raised-edge: rgb(10 10 14 / 0.09);
+  --raised-shadow: 0 1px 1px rgb(10 10 14 / 0.04), 0 2px 6px -1px rgb(10 10 14 / 0.09);
+  --raised-shadow-pressed: 0 1px 1px rgb(10 10 14 / 0.04);
+  --panel-face-from: hsl(240 5% 98%);
+  --panel-face-to: hsl(240 5% 96%);
+  --panel-edge: rgb(10 10 14 / 0.08);
+  --well-face: rgb(10 10 14 / 0.055);
+  --well-shadow: inset 0 1px 2px rgb(10 10 14 / 0.07);
+  --art-cell-hover: hsl(240 5% 97.5%);
+  --art-panel: hsl(240 5% 97.6%);
+  --art-panel-hover: hsl(240 5% 95.6%);
+  --art-strip: hsl(240 5% 94%);
+  --art-field: hsl(240 5% 95.5%);
+  --background: hsl(60 4% 95.5%);
+  --canvas: hsl(60 3% 93%);
+  --foreground: hsl(240 10% 4%);
+  --card-foreground: hsl(240 10% 4%);
+  --popover-foreground: hsl(240 10% 4%);
+  --yellow-100: hsl(244 90% 95%);
+  --yellow-300: hsl(244 90% 76%);
+  --yellow-500: hsl(244 82% 60%);
+  --yellow-700: hsl(246 70% 40%);
+  --primary: hsl(240 10% 4%);
+  --primary-foreground: hsl(0 0% 100%);
+  --ring: var(--yellow-500);
+  --accent: var(--yellow-100);
+  --accent-foreground: var(--yellow-700);
+  --success: hsl(152 66% 36%);
+  --raised-primary-from: hsl(240 6% 18%);
+  --raised-primary-to: hsl(240 10% 5%);
+  --raised-primary-edge: rgb(0 0 0 / 0.4);
+}
+[data-palette="fintech"]:is(.dark),
+[data-palette="fintech"] .dark {
+  --foreground: var(--ink-50);
+  --card-foreground: var(--ink-50);
+  --popover-foreground: var(--ink-50);
+  --secondary-foreground: var(--ink-50);
+  --background: hsl(240 5% 4%);
+  --card: hsl(240 5% 8%);
+  --popover: hsl(240 5% 9%);
+  --secondary: var(--ink-700);
+  --muted: var(--ink-700);
+  --muted-foreground: var(--ink-300);
+  --border: hsl(240 5% 15%);
+  --input: hsl(240 5% 15%);
+  --canvas: hsl(240 5% 5%);
+  --canvas-dot: hsl(240 5% 17%);
+  --flat-thumb: hsl(240 5% 22%);
+  --raised-face-from: hsl(240 5% 24%);
+  --raised-face-to: hsl(240 5% 19%);
+  --raised-face-pressed: hsl(240 5% 17%);
+  --panel-face-from: hsl(240 5% 15%);
+  --panel-face-to: hsl(240 5% 13%);
+  --art-cell: hsl(240 5% 8.5%);
+  --art-cell-hover: hsl(240 5% 10%);
+  --art-panel: hsl(240 5% 11%);
+  --art-panel-hover: hsl(240 5% 12.5%);
+  --art-bar: hsl(240 5% 18%);
+  --art-bar-strong: hsl(240 5% 24%);
+  --art-data: hsl(240 5% 38%);
+  --art-window: hsl(240 5% 14%);
+  --art-strip: hsl(240 5% 10.5%);
+  --art-field: hsl(240 5% 18%);
+  --background: hsl(0 0% 0%);
+  --card: hsl(240 4% 6.5%);
+  --popover: hsl(240 4% 8%);
+  --yellow-100: hsl(244 90% 92%);
+  --yellow-300: hsl(244 95% 80%);
+  --yellow-500: hsl(244 95% 72%);
+  --yellow-700: hsl(246 50% 30%);
+  --primary: hsl(0 0% 98%);
+  --primary-foreground: hsl(240 10% 4%);
+  --ring: var(--yellow-500);
+  --accent: hsl(244 30% 16%);
+  --accent-foreground: var(--yellow-300);
+  --success: hsl(150 66% 50%);
+  --raised-primary-from: hsl(0 0% 100%);
+  --raised-primary-to: hsl(240 6% 88%);
+  --raised-primary-edge: rgb(255 255 255 / 0.3);
 }

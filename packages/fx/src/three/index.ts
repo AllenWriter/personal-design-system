@@ -3,8 +3,4 @@ export { Globe, EXCHANGES, type GlobeProps, type City } from "./globe.js";
 export { CeramicOrb, type CeramicOrbProps } from "./ceramic-orb.js";
 export { CoinStack } from "./coin-stack.js";
 export { PortfolioBars, SAMPLE_HOLDINGS, type Holding } from "./portfolio-bars.js";
-export { GlassOrb, type GlassOrbProps } from "./glass-orb.js";
-export { IridescentKnot, type IridescentKnotProps } from "./iridescent-knot.js";
-export { CardStack, type CardStackProps } from "./card-stack.js";
-export { VolSurface, type VolSurfaceProps } from "./vol-surface.js";
 export { useThemeColor } from "./use-theme-color.js";

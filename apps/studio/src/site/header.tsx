@@ -5,9 +5,9 @@ import { go } from "./hash.js";
 import { Wordmark } from "./logo.js";
 import { LangButton, useLang } from "./i18n.js";
 
-export function Header({ view, className }: { view: "docs" | "canvas" | "lab"; className?: string }) {
+export function Header({ view, className }: { view: "docs" | "canvas"; className?: string }) {
   const { t } = useLang();
-  const tab = (id: "docs" | "canvas" | "lab", label: React.ReactNode) => (
+  const tab = (id: "docs" | "canvas", label: React.ReactNode) => (
     <button
       onClick={() => go(id)}
       aria-current={view === id ? "page" : undefined}
@@ -25,7 +25,6 @@ export function Header({ view, className }: { view: "docs" | "canvas" | "lab"; c
       <nav className="flex items-center gap-1 rounded-full border border-border bg-card p-1">
         {tab("docs", t("Docs", "文档"))}
         {tab("canvas", t("Canvas", "画布"))}
-        {tab("lab", <><span className="sm:hidden">3D</span><span className="hidden sm:inline">{t("3D Lab", "3D 实验室")}</span></>)}
       </nav>
       <div className="flex items-center sm:gap-1">
         <span className="hidden font-mono text-xs text-muted-foreground sm:inline">v0.1.0</span>

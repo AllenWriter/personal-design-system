@@ -14,7 +14,7 @@ export interface CeramicOrbProps {
 
 /** A glazed blob that breathes. Clearcoat over a warm body, lit by the studio panels. */
 export function CeramicOrb({ className, color, distort = 0.38, speed = 1.6 }: CeramicOrbProps) {
-  const [ref, accent] = useThemeColor("--primary", "#1d4ed8");
+  const [ref, accent] = useThemeColor("--fx-3d-orb", "#ffd21f");
   return (
     <div ref={ref} className={cn("relative h-full w-full", className)}>
     <Stage camera={{ position: [0, 0, 4.2], fov: 38 }}>

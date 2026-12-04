@@ -2,7 +2,9 @@ import { Html, RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useRef, useState } from "react";
 import type { Group } from "three";
+import { cn } from "../lib/cn.js";
 import { Stage } from "./stage.js";
+import { useThemeColors } from "./use-theme-color.js";
 
 export interface Holding { symbol: string; weight: number; change: number }
 
@@ -17,7 +19,7 @@ export const SAMPLE_HOLDINGS: Holding[] = [
   { symbol: "KO", weight: 0.07, change: -0.004 },
 ];
 
-function Bars({ data }: { data: Holding[] }) {
+function Bars({ data, pal }: { data: Holding[]; pal: { up: string; down: string; hover: string } }) {
   const g = useRef<Group>(null);
   const [hover, setHover] = useState<number | null>(null);
   useFrame(({ clock }) => { if (g.current) g.current.rotation.y = Math.sin(clock.elapsedTime * 0.25) * 0.35 - 0.5; });
@@ -28,12 +30,12 @@ function Bars({ data }: { data: Holding[] }) {
         const h = 0.3 + d.weight * 6;
         const x = (i % cols) * 0.75 - ((cols - 1) * 0.75) / 2;
         const z = Math.floor(i / cols) * 0.75 - 0.375;
-        const color = d.change >= 0 ? "#22c27a" : "#f0435a";
+        const color = d.change >= 0 ? pal.up : pal.down;
         return (
           <group key={d.symbol} position={[x, h / 2, z]}>
             <RoundedBox args={[0.5, h, 0.5]} radius={0.06} smoothness={4}
               onPointerOver={(e) => { e.stopPropagation(); setHover(i); }} onPointerOut={() => setHover(null)}>
-              <meshPhysicalMaterial color={hover === i ? "#4d8dff" : color} roughness={0.25} clearcoat={0.8} />
+              <meshPhysicalMaterial color={hover === i ? pal.hover : color} roughness={0.25} clearcoat={0.8} />
             </RoundedBox>
             {hover === i ? (
               <Html position={[0, h / 2 + 0.25, 0]} center distanceFactor={6}>
@@ -51,9 +53,12 @@ function Bars({ data }: { data: Holding[] }) {
 
 /** Holdings as glazed blocks: height is weight, color is today's move. Hover a block for its numbers. */
 export function PortfolioBars({ className, data = SAMPLE_HOLDINGS }: { className?: string; data?: Holding[] }) {
+  const [ref, pal] = useThemeColors({ up: "--fx-3d-up", down: "--fx-3d-down", hover: "--fx-3d-hover" }, "#888888");
   return (
-    <Stage className={className} camera={{ position: [3.6, 2.8, 4.8], fov: 38 }} shadowY={-0.9}>
-      <Bars data={data} />
+    <div ref={ref} className={cn("relative h-full w-full", className)}>
+    <Stage camera={{ position: [3.6, 2.8, 4.8], fov: 38 }} shadowY={-0.9}>
+      <Bars data={data} pal={pal} />
     </Stage>
+    </div>
   );
 }

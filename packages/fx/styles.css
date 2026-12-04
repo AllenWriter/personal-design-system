@@ -11,37 +11,113 @@
 @import "./theme.css";
 @source "./src";
 
+/*
+ * Module colors. Every effect, cover, poster and 3D scene reads these, so a
+ * palette restyles the content as well as the chrome. :root is amber, the
+ * first palette, exactly as it shipped; the others override below.
+ */
 :root {
   --fx-sun: var(--yellow-500);
   --fx-sun-soft: var(--yellow-300);
   /* Ink on an --fx-sun fill. */
   --fx-on-sun: var(--ink-900);
+  --fx-ember: hsl(22 92% 56%);
+  --fx-sky: hsl(206 88% 62%);
+  --fx-leaf: hsl(152 52% 46%);
+  --fx-rose: hsl(352 78% 62%);
+  --fx-up: hsl(152 56% 40%);
+  --fx-down: hsl(356 70% 52%);
+  /* Journal poster. */
+  --fx-poster-bg: var(--fx-sun);
+  --fx-poster-ink: var(--ink-900);
+  --fx-poster-title: var(--ink-900);
+  /* Generated covers: the house palette and a second one. */
+  --fx-cover-1: #ffd21f; --fx-cover-2: #ff7a1a; --fx-cover-3: #1d1a16; --fx-cover-4: #f7f1e6;
+  --fx-cover-5: #e9d5ff; --fx-cover-6: #7c3aed; --fx-cover-7: #120d1d; --fx-cover-8: #f7f2ff;
+  /* 3D: studio light, globe, orb, bars. */
+  --fx-3d-light-1: #fff6e0; --fx-3d-light-2: #ffd21f; --fx-3d-light-3: #9ad7ff; --fx-3d-light-4: #ff7a1a;
+  --fx-3d-ocean: #14120e; --fx-3d-land: #8a8070; --fx-3d-rim: #ffc733;
+  --fx-3d-arc: #ffd21f; --fx-3d-arc-alt: #ff7a1a; --fx-3d-ring: #ffd21f;
+  --fx-3d-orb: #ffd21f; --fx-3d-up: #1f9d6a; --fx-3d-down: #e2456b; --fx-3d-hover: #ffd21f;
+}
+.dark {
+  --fx-sun: var(--yellow-500);
+  --fx-sun-soft: var(--yellow-300);
+  --fx-on-sun: var(--ink-900);
+  --fx-up: hsl(150 60% 52%);
+  --fx-down: hsl(356 82% 64%);
+}
+
+/* Blue-white-red and ink green. */
+[data-palette="blue"],
+[data-palette="green"] {
+  --fx-sun: var(--yellow-500);
+  --fx-sun-soft: var(--yellow-300);
+  --fx-on-sun: hsl(0 0% 100%);
   --fx-ember: var(--red-500);
   --fx-sky: var(--blue-500);
   --fx-leaf: hsl(172 62% 42%);
   --fx-rose: hsl(338 82% 62%);
   --fx-up: hsl(152 66% 38%);
   --fx-down: hsl(354 76% 52%);
+  --fx-poster-bg: var(--ink-900);
+  --fx-poster-ink: var(--ink-50);
+  --fx-poster-title: var(--fx-sun);
+  --fx-cover-1: #4d8dff; --fx-cover-2: #ff4d5e; --fx-cover-3: #070c18; --fx-cover-4: #eef4ff;
+  --fx-cover-5: #7fb2ff; --fx-cover-6: #2fd47f; --fx-cover-7: #08101e; --fx-cover-8: #eef4ff;
+  --fx-3d-light-1: #ffffff; --fx-3d-light-2: #eef2fb; --fx-3d-light-3: #fbf6ee; --fx-3d-light-4: #ffffff;
+  --fx-3d-ocean: #d2e3ff; --fx-3d-land: #1d4fd8; --fx-3d-rim: #5a9eff;
+  --fx-3d-arc: #22c27a; --fx-3d-arc-alt: #f0435a; --fx-3d-ring: #22c27a;
+  --fx-3d-orb: var(--yellow-500); --fx-3d-up: #22c27a; --fx-3d-down: #f0435a; --fx-3d-hover: var(--yellow-500);
 }
-.dark {
-  --fx-sun: var(--yellow-500);
-  --fx-sun-soft: var(--yellow-300);
-  --fx-on-sun: var(--ink-900);
-  --fx-up: hsl(150 66% 50%);
-  --fx-down: hsl(354 88% 63%);
-}
-
-[data-palette="blue"],
 [data-palette="green"] {
-  --fx-sun: var(--yellow-500);
-  --fx-sun-soft: var(--yellow-300);
-  --fx-on-sun: hsl(0 0% 100%);
+  --fx-cover-1: #2fd47f; --fx-cover-2: #0f6b46;
+  --fx-3d-ocean: #dcefe5; --fx-3d-land: #0f6b46; --fx-3d-rim: #3fcf8e;
 }
 :is([data-palette="blue"], [data-palette="green"]):is(.dark),
 :is([data-palette="blue"], [data-palette="green"]) .dark {
   --fx-sun: var(--yellow-500);
   --fx-sun-soft: var(--yellow-300);
   --fx-on-sun: var(--ink-900);
+  --fx-up: hsl(150 66% 50%);
+  --fx-down: hsl(354 88% 63%);
+  --fx-3d-ocean: #08142a; --fx-3d-land: #8db4ff; --fx-3d-rim: #4089ff;
+}
+[data-palette="green"]:is(.dark),
+[data-palette="green"] .dark {
+  --fx-3d-ocean: #06140e; --fx-3d-land: #6fdca6; --fx-3d-rim: #2fd47f;
+}
+
+/* Fintech: monochrome, an indigo signal, lime for a rise. */
+[data-palette="fintech"] {
+  --fx-sun: var(--yellow-500);
+  --fx-sun-soft: var(--yellow-300);
+  --fx-on-sun: hsl(0 0% 100%);
+  --fx-ember: var(--yellow-500);
+  --fx-sky: hsl(214 90% 60%);
+  --fx-leaf: hsl(84 80% 44%);
+  --fx-rose: hsl(330 80% 62%);
+  --fx-up: hsl(152 70% 34%);
+  --fx-down: hsl(356 76% 50%);
+  --fx-poster-bg: hsl(240 10% 4%);
+  --fx-poster-ink: hsl(0 0% 98%);
+  --fx-poster-title: hsl(84 85% 62%);
+  --fx-cover-1: #6366f1; --fx-cover-2: #c6f135; --fx-cover-3: #0a0a0c; --fx-cover-4: #f4f4f2;
+  --fx-cover-5: #c7c9ff; --fx-cover-6: #4f46e5; --fx-cover-7: #0b0b14; --fx-cover-8: #f5f5ff;
+  --fx-3d-light-1: #ffffff; --fx-3d-light-2: #eeeef6; --fx-3d-light-3: #f4f4f4; --fx-3d-light-4: #ffffff;
+  --fx-3d-ocean: #ececf1; --fx-3d-land: #4f46e5; --fx-3d-rim: #8b8cff;
+  --fx-3d-arc: #6366f1; --fx-3d-arc-alt: #a3e635; --fx-3d-ring: #6366f1;
+  --fx-3d-orb: #6366f1; --fx-3d-up: #16a36a; --fx-3d-down: #e5484d; --fx-3d-hover: #6366f1;
+}
+[data-palette="fintech"]:is(.dark),
+[data-palette="fintech"] .dark {
+  --fx-sun: var(--yellow-500);
+  --fx-sun-soft: var(--yellow-300);
+  --fx-ember: var(--yellow-500);
+  --fx-on-sun: hsl(240 10% 4%);
+  --fx-up: hsl(150 70% 50%);
+  --fx-down: hsl(356 88% 64%);
+  --fx-3d-ocean: #0b0b10; --fx-3d-land: #9b9cff; --fx-3d-rim: #6d6eff;
 }
 
 @theme inline {

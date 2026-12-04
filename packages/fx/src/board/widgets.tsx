@@ -21,7 +21,7 @@ export function WidgetFrame({ title, aside, children, className }: { title?: Rea
   return (
     <div className={cn("flex h-full min-h-0 flex-col overflow-hidden rounded-3xl border border-border bg-card p-4", className)}>
       {title || aside ? (
-        <div className="mb-2 flex items-center justify-between gap-2 text-sm">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-sm">
           <span className="truncate font-medium text-foreground">{title}</span>
           {aside}
         </div>
@@ -108,11 +108,11 @@ export function Watchlist({ config, className, title }: { config: WatchlistConfi
       aside={<button onClick={() => setSortBy(sortBy === "change" ? "symbol" : "change")} className="rounded-full px-2 py-0.5 text-xs text-muted-foreground outline-none hover:bg-flat-face-hover focus-visible:ring-2 focus-visible:ring-ring">{sortBy === "change" ? t.sortChange : t.sortAZ}</button>}>
       <ul className="@container h-full divide-y divide-border overflow-y-auto">
         {rows.map((r) => (
-          <li key={r.s} className="flex items-center gap-3 py-2">
-            <span className="w-14 shrink-0 font-mono text-sm font-medium">{r.s}</span>
+          <li key={r.s} className="flex items-center gap-2 py-2 @[18rem]:gap-3">
+            <span className="w-12 shrink-0 font-mono text-sm font-medium">{r.s}</span>
             <span className="hidden min-w-0 flex-1 @[18rem]:block"><Sparkline data={r.series} width={90} height={22} area={false} className="h-[22px] w-full" /></span>
             <span className="ml-auto shrink-0 text-right font-mono text-xs tabular-nums">{r.last.toFixed(2)}</span>
-            {config.showChange !== false ? <Delta value={r.change} className="w-[4.5rem] justify-end" /> : null}
+            {config.showChange !== false ? <Delta value={r.change} className="w-[4.25rem] justify-end" /> : null}
           </li>
         ))}
       </ul>
@@ -140,7 +140,7 @@ export function NewsFeed({ config, className }: { config: NewsFeedConfig; classN
 export function TextWidget({ config, className }: { config: TextWidgetConfig; className?: string }) {
   return (
     <WidgetFrame className={cn("bg-fx-sun/15", className)}>
-      <p style={{ fontSize: config.fontSize, textAlign: config.textAlign }} className="text-[15px] leading-relaxed">{config.content}</p>
+      <p style={{ fontSize: config.fontSize, textAlign: config.textAlign }} className="h-full overflow-y-auto text-[15px] leading-relaxed scrollbar-hide">{config.content}</p>
     </WidgetFrame>
   );
 }

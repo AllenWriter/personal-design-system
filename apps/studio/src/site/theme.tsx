@@ -30,13 +30,14 @@ export function ThemeButton() {
   );
 }
 
-type PaletteId = "blue" | "green" | "amber";
-interface Choice { id: PaletteId; name: readonly [string, string]; swatch: string[] }
+export type PaletteId = "amber" | "blue" | "green" | "fintech";
+interface Choice { id: PaletteId; name: readonly [string, string]; note: readonly [string, string]; swatch: string[] }
 
 const CHOICES: Choice[] = [
-  { id: "blue", name: ["Blue · white · red", "蓝白红"], swatch: ["hsl(219 88% 52%)", "hsl(214 70% 98%)", "hsl(354 82% 56%)"] },
-  { id: "green", name: ["Ink green", "墨绿"], swatch: ["hsl(158 62% 28%)", "hsl(154 52% 46%)", "hsl(224 44% 6%)"] },
-  { id: "amber", name: ["Amber", "琥珀"], swatch: ["hsl(48 100% 50%)", "hsl(30 95% 55%)", "hsl(24 12% 9%)"] },
+  { id: "amber", name: ["Amber", "琥珀"], note: ["The first one. Warm paper, serif display.", "第一套。暖纸色，衬线标题。"], swatch: ["hsl(48 100% 50%)", "hsl(22 92% 56%)", "hsl(24 12% 9%)"] },
+  { id: "blue", name: ["Blue · white · red", "蓝白红"], note: ["Cool ink, blue accent, red highlight.", "冷色墨，蓝色主色，红色点睛。"], swatch: ["hsl(219 88% 52%)", "hsl(214 70% 98%)", "hsl(354 82% 56%)"] },
+  { id: "green", name: ["Ink green", "墨绿"], note: ["Cool ink with a deep green.", "冷色墨配深绿。"], swatch: ["hsl(158 62% 28%)", "hsl(154 52% 46%)", "hsl(224 44% 6%)"] },
+  { id: "fintech", name: ["Fintech", "金融科技"], note: ["Monochrome, indigo signal, grotesk type.", "黑白灰，靛蓝信号色，无衬线。"], swatch: ["hsl(240 10% 4%)", "hsl(244 82% 60%)", "hsl(84 85% 55%)"] },
 ];
 
 const readPalette = (): PaletteId => (document.documentElement.dataset.palette as PaletteId | undefined) ?? "amber";
@@ -47,7 +48,18 @@ function applyPalette(id: PaletteId) {
   try { localStorage.setItem("jds-palette", id); } catch {}
 }
 
-/** Palette menu: blue-white-red, ink green or amber. */
+/** The palette in use; follows changes made anywhere on the page. */
+export function usePalette() {
+  const [p, setP] = useState(readPalette);
+  useEffect(() => {
+    const mo = new MutationObserver(() => setP(readPalette()));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-palette"] });
+    return () => mo.disconnect();
+  }, []);
+  return p;
+}
+
+/** Palette menu: amber, blue-white-red, ink green, fintech. */
 export function PaletteButton() {
   const { t, pick } = useLang();
   const [open, setOpen] = useState(false);
@@ -69,7 +81,7 @@ export function PaletteButton() {
       </button>
       {open ? (
         <div role="dialog" aria-label={t("Palette", "主题色")}
-          className="absolute right-0 top-12 z-50 w-64 rounded-3xl border border-border bg-popover p-2 text-popover-foreground shadow-4">
+          className="absolute right-0 top-12 z-50 w-72 rounded-3xl border border-border bg-popover p-2 text-popover-foreground shadow-4">
           <div className="px-2 pb-1.5 pt-1 text-xs text-muted-foreground">{t("Palette · light and dark", "主题色 · 亮色暗色通用")}</div>
           <ul className="space-y-0.5">
             {CHOICES.map((c) => (
@@ -77,7 +89,7 @@ export function PaletteButton() {
                 <button onClick={() => { applyPalette(c.id); setCur(c.id); }} aria-pressed={cur === c.id}
                   className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-left text-sm outline-none hover:bg-flat-face-hover focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-flat-face-pressed">
                   <span className="flex -space-x-1.5">{c.swatch.map((col, i) => <span key={i} className="size-5 rounded-full border-2 border-popover shadow-1" style={{ background: col }} />)}</span>
-                  <span className="flex-1">{pick(c.name)}</span>
+                  <span className="min-w-0 flex-1"><span className="block">{pick(c.name)}</span><span className="block truncate text-xs text-muted-foreground">{pick(c.note)}</span></span>
                   {cur === c.id ? <Check className="size-4 text-primary" /> : null}
                 </button>
               </li>
