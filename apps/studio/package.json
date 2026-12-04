@@ -7,7 +7,8 @@
     "dev": "vite --port 3300",
     "build": "vite build",
     "preview": "vite preview --port 3301",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deploy": "vite build && wrangler deploy"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -17,7 +18,8 @@
     "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.9.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.1",
+    "wrangler": "4.166.0"
   },
   "dependencies": {
     "@astrafoundry/design": "workspace:*",

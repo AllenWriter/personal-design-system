@@ -135,6 +135,9 @@ importers:
       vite:
         specifier: ^8.4.1
         version: 8.4.1(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      wrangler:
+        specifier: 4.166.0
+        version: 4.166.0(@types/node@24.19.2)
 
   examples/taste:
     dependencies:
