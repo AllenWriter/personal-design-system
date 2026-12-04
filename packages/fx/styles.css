@@ -31,14 +31,14 @@
   --fx-down: hsl(354 88% 63%);
 }
 
-[data-palette="jens"],
-[data-palette="hue"] {
+[data-palette="blue"],
+[data-palette="green"] {
   --fx-sun: var(--yellow-500);
   --fx-sun-soft: var(--yellow-300);
   --fx-on-sun: hsl(0 0% 100%);
 }
-:is([data-palette="jens"], [data-palette="hue"]):is(.dark),
-:is([data-palette="jens"], [data-palette="hue"]) .dark {
+:is([data-palette="blue"], [data-palette="green"]):is(.dark),
+:is([data-palette="blue"], [data-palette="green"]) .dark {
   --fx-sun: var(--yellow-500);
   --fx-sun-soft: var(--yellow-300);
   --fx-on-sun: var(--ink-900);

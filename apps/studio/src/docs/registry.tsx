@@ -464,7 +464,7 @@ const board = {
     height: 380, demo: () => <div className="h-full w-full"><CeramicOrb /></div>,
     code: `<CeramicOrb color="#1d4ed8" distort={0.38} />`,
     props: [
-      { name: "color", type: "string", def: "#1d4ed8", desc: ["Body color.", "主体颜色。"] },
+      { name: "color", type: "string", def: "palette accent", desc: ["Glaze color; leave out to follow the palette.", "釉色，不传则跟随主题色。"] },
       { name: "distort", type: "number", def: "0.38", desc: ["0 is a sphere; 0.6 is liquid.", "0 为正球，0.6 接近液体。"] },
     ],
   },

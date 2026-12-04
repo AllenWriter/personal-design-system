@@ -13,10 +13,9 @@
         var t = localStorage.getItem("fx-theme");
         var dark = t ? t === "dark" : true;
         if (dark) document.documentElement.classList.add("dark");
-        var p = localStorage.getItem("jds-palette") || "jens";
-        if (p !== "sunbeam") document.documentElement.dataset.palette = p;
-        var h = localStorage.getItem("jds-hue");
-        if (p === "hue" && h) document.documentElement.style.setProperty("--jds-hue", h);
+        var p = localStorage.getItem("jds-palette");
+        if (p !== "blue" && p !== "green" && p !== "amber") p = "blue";
+        if (p !== "amber") document.documentElement.dataset.palette = p;
       } catch (e) {}
     </script>
   </head>

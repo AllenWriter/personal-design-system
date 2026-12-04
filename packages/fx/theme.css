@@ -1,24 +1,24 @@
 /*
- * Jens' theme: blue and white by day, blue-black by night; green and red for
- * the market.
+ * Jens' palettes on Sunbeam's structure.
  *
- * Sunbeam derives its semantic colors from two scales, ink and yellow. This
- * file re-tints ink cool. Sunbeam's one accent (the "yellow" slot) is blue in
- * light mode and market green in dark mode; green and red always mean rise
- * and fall. Values that Sunbeam writes as warm literals are restated cool.
+ * Sunbeam derives its semantic colors from two scales, ink and yellow. The
+ * blue and green palettes re-tint ink cool and put their own color in the
+ * accent (the "yellow" slot); green and red always mean rise and fall.
+ * Values that Sunbeam writes as warm literals are restated cool.
  *
  * A custom property that refers to another resolves where it is declared, so
  * everything that follows the accent is declared again under .dark.
  * Import after Sunbeam's styles.css (styles.css in this package does).
  *
  * Palettes are chosen with data-palette on <html>:
- *   (none)   Sunbeam as it ships: warm ink, amber accent.
- *   "jens"   this file: blue-white / blue-black, blue and green accents.
- *   "hue"    jens's cool surfaces with one accent from --jds-hue (0–360).
+ *   (none)   "amber": Sunbeam as it ships, warm ink and amber.
+ *   "blue"   blue-white-red: cool ink, blue accent, red highlight.
+ *   "green"  ink green: cool ink, a deep green accent.
+ * The blocks below hold the blue palette; green overrides only its accent.
  */
 /* Cool ink and the market colors, in both modes. */
-[data-palette="jens"],
-[data-palette="hue"] {
+[data-palette="blue"],
+[data-palette="green"] {
   --ink-50: hsl(216 33% 97%);
   --ink-100: hsl(216 26% 92%);
   --ink-200: hsl(217 20% 85%);
@@ -36,9 +36,9 @@
   --info: var(--blue-500);
 }
 
-/* Blue-white by day. (Dark values below; Sunbeam's dark literals stay.) */
-[data-palette="jens"]:not(.dark),
-[data-palette="hue"]:not(.dark) {
+/* Light surfaces. (Dark values below; Sunbeam's dark literals stay.) */
+[data-palette="blue"]:not(.dark),
+[data-palette="green"]:not(.dark) {
   /* Accent: blue by day. */
   --yellow-100: hsl(214 100% 94%);
   --yellow-300: hsl(214 95% 72%);
@@ -101,9 +101,9 @@
   --art-field: hsl(216 26% 95.5%);
 }
 
-:is([data-palette="jens"], [data-palette="hue"]):is(.dark),
-:is([data-palette="jens"], [data-palette="hue"]) .dark {
-  /* Accent: market green by night. */
+:is([data-palette="blue"], [data-palette="green"]):is(.dark),
+:is([data-palette="blue"], [data-palette="green"]) .dark {
+  /* Accent: green by night (the blue palette overrides it below). */
   --yellow-100: hsl(150 70% 91%);
   --yellow-300: hsl(152 62% 64%);
   --yellow-500: hsl(152 66% 44%);
@@ -149,34 +149,43 @@
   --art-field: hsl(222 22% 18%);
 }
 
-/* One accent hue for both modes. */
-[data-palette="hue"] {
-  --jds-hue: 268;
+
+/* Blue-white-red: the accent stays blue by night. */
+[data-palette="blue"]:is(.dark),
+[data-palette="blue"] .dark {
+  --yellow-100: hsl(214 90% 92%);
+  --yellow-300: hsl(214 95% 76%);
+  --yellow-500: hsl(216 92% 64%);
+  --yellow-700: hsl(220 60% 30%);
+  --primary: var(--yellow-500);
+  --ring: var(--yellow-500);
+  --accent: hsl(220 50% 14%);
+  --accent-foreground: var(--yellow-300);
+  --raised-primary-from: hsl(216 92% 70%);
+  --raised-primary-to: hsl(218 86% 60%);
+  --raised-primary-edge: rgb(10 30 90 / 0.3);
 }
-[data-palette="hue"]:not(.dark) {
-  --yellow-100: hsl(var(--jds-hue) 90% 95%);
-  --yellow-300: hsl(var(--jds-hue) 85% 74%);
-  --yellow-500: hsl(var(--jds-hue) 78% 52%);
-  --yellow-700: hsl(var(--jds-hue) 70% 34%);
+
+/* Ink green: a deep green by day, a clearer one by night. */
+[data-palette="green"]:not(.dark) {
+  --yellow-100: hsl(152 45% 92%);
+  --yellow-300: hsl(154 42% 62%);
+  --yellow-500: hsl(158 62% 28%);
+  --yellow-700: hsl(160 70% 18%);
   --primary: var(--yellow-500);
   --ring: var(--yellow-500);
   --accent: var(--yellow-100);
   --accent-foreground: var(--yellow-700);
-  --raised-primary-from: hsl(var(--jds-hue) 82% 60%);
-  --raised-primary-to: hsl(var(--jds-hue) 76% 49%);
-  --raised-primary-edge: hsl(var(--jds-hue) 80% 20% / 0.25);
+  --raised-primary-from: hsl(156 56% 34%);
+  --raised-primary-to: hsl(158 64% 25%);
+  --raised-primary-edge: rgb(0 50 30 / 0.3);
 }
-[data-palette="hue"]:is(.dark),
-[data-palette="hue"] .dark {
-  --yellow-100: hsl(var(--jds-hue) 70% 90%);
-  --yellow-300: hsl(var(--jds-hue) 85% 76%);
-  --yellow-500: hsl(var(--jds-hue) 82% 64%);
-  --yellow-700: hsl(var(--jds-hue) 60% 30%);
+[data-palette="green"]:is(.dark),
+[data-palette="green"] .dark {
+  --yellow-100: hsl(150 50% 88%);
+  --yellow-300: hsl(152 48% 66%);
+  --yellow-500: hsl(154 52% 46%);
+  --yellow-700: hsl(158 60% 22%);
   --primary: var(--yellow-500);
   --ring: var(--yellow-500);
-  --accent: hsl(var(--jds-hue) 40% 14%);
-  --accent-foreground: var(--yellow-300);
-  --raised-primary-from: hsl(var(--jds-hue) 82% 70%);
-  --raised-primary-to: hsl(var(--jds-hue) 76% 60%);
-  --raised-primary-edge: hsl(var(--jds-hue) 80% 20% / 0.3);
 }

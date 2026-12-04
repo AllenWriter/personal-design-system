@@ -14,8 +14,8 @@ function Knot({ color, p, q }: { color: string; p: number; q: number }) {
   return (
     <mesh ref={m}>
       <torusKnotGeometry args={[0.9, 0.26, 300, 48, p, q]} />
-      <meshPhysicalMaterial color={color} metalness={0.55} roughness={0.12} iridescence={1} iridescenceIOR={1.8}
-        iridescenceThicknessRange={[180, 820]} clearcoat={1} clearcoatRoughness={0.1} />
+      <meshPhysicalMaterial color={color} metalness={0.55} roughness={0.12} iridescence={0.55} iridescenceIOR={1.5}
+        iridescenceThicknessRange={[260, 520]} clearcoat={1} clearcoatRoughness={0.1} />
     </mesh>
   );
 }
