@@ -234,7 +234,7 @@ function Specimens() {
   const label = (t: string) => <div className="mb-3 font-mono text-[11px] text-muted-foreground">{t}</div>;
   return (
     <div className="grid grid-cols-2 gap-8 bg-background p-10">
-      <div className="col-span-2"><h2 className="font-display text-4xl font-medium tracking-tight">Sunbeam FX · specimens</h2><p className="text-muted-foreground">Every part on this canvas, alone.</p></div>
+      <div className="col-span-2"><h2 className="font-display text-4xl font-medium tracking-tight">Jens' Design System · specimens</h2><p className="text-muted-foreground">Every part on this canvas, alone.</p></div>
       <div>{label("Buttons · Sunbeam + MovingBorder")}<div className="flex flex-wrap gap-2"><Button>Primary</Button><Button variant="secondary">Secondary</Button><Button variant="ghost">Ghost</Button><MovingBorder>Moving border</MovingBorder></div></div>
       <div>{label("AnchorPills")}<AnchorPills items={["Daily", "Weekly", "Monthly"]} value={v} onChange={setV} /></div>
       <div className="col-span-2">{label("TickerStrip")}<TickerStrip symbols={SYMBOLS} /></div>

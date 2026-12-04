@@ -17,7 +17,7 @@ export function Header({ view, className }: { view: "docs" | "canvas"; className
   );
   return (
     <header className={cn("flex h-14 items-center justify-between gap-3 border-b border-border bg-background/80 px-4 backdrop-blur-xl", className)}>
-      <button onClick={() => go("docs")} className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Sunbeam FX home">
+      <button onClick={() => go("docs")} className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Jens' Design System home">
         <Wordmark />
       </button>
       <nav className="flex items-center gap-1 rounded-full border border-border bg-card p-1">

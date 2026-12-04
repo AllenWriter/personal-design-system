@@ -1,6 +1,6 @@
-# Sunbeam FX studio
+# Jens' Design System studio
 
-The docs page (`#docs`, every component with a live preview, usage and props) and the design canvas (`#canvas`, nine artboards built only from Sunbeam and Sunbeam FX parts: a Money New landing page, the Money New app board, a 3D globe hero, a portfolio dashboard, a journal index, an article, two phone screens and a specimen sheet).
+The docs page (`#docs`, every component with a live preview, usage and props) and the design canvas (`#canvas`, nine artboards built only from Sunbeam and Jens' Design System parts: a Money New landing page, the Money New app board, a 3D globe hero, a portfolio dashboard, a journal index, an article, two phone screens and a specimen sheet).
 
 ```bash
 pnpm --filter studio dev     # http://localhost:3300

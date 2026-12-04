@@ -1,7 +1,7 @@
 {
   "name": "@astrafoundry/fx",
   "version": "0.1.0",
-  "description": "Sunbeam FX: effect components, editorial blocks, finance parts and 3D assets built on the Sunbeam tokens.",
+  "description": "Jens' Design System: effect components, editorial blocks, finance parts and 3D assets built on the Sunbeam tokens.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [

@@ -1,4 +1,4 @@
-# Sunbeam FX
+# Jens' Design System
 
 `@astrafoundry/fx`: effects, editorial blocks, finance parts and 3D assets on the Sunbeam design system. Every part reads Sunbeam's semantic tokens, so it follows light and dark, and every loop stops under `prefers-reduced-motion`.
 

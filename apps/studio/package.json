@@ -2,7 +2,7 @@
   "name": "studio",
   "private": true,
   "type": "module",
-  "description": "Sunbeam FX studio: the component docs and a design canvas built from them.",
+  "description": "Jens' Design System studio: the component docs and a design canvas built from them.",
   "scripts": {
     "dev": "vite --port 3300",
     "build": "vite build",

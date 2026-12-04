@@ -14,7 +14,7 @@ export interface StageProps {
 }
 
 /**
- * The frame every Sunbeam FX scene sits in: transparent, lit by in-scene
+ * The frame every Jens' Design System scene sits in: transparent, lit by in-scene
  * light panels, and mounted only once it nears the viewport. Sizes come from
  * layout (offsetSize), so a scene stays sharp inside a scaled design canvas.
  */

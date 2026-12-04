@@ -95,7 +95,7 @@ function Hero() {
           </div>
           <TextGenerate as="h1" className="font-display text-[clamp(2.6rem,6vw,4.6rem)] font-medium leading-[1.02] tracking-tight" text="A UI library with light in it." highlight={["light"]} />
           <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            Sunbeam FX adds pointer light, depth, editorial blocks, finance parts from Money New and Three.js scenes to the Sunbeam design system. Every piece reads Sunbeam's tokens, so it works in light and dark.
+            Jens' Design System adds pointer light, depth, editorial blocks, finance parts from Money New and Three.js scenes to the Sunbeam design system. Every piece reads Sunbeam's tokens, so it works in light and dark.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <MovingBorder onClick={() => go("canvas")}>Open the canvas <ArrowRight className="size-4" /></MovingBorder>
@@ -158,7 +158,7 @@ export function DocsPage({ section }: { section: string }) {
         <main className="min-w-0 pb-24">
           <section id="install" className="scroll-mt-20 py-12">
             <h2 className="font-display text-4xl font-medium tracking-tight">Install</h2>
-            <p className="mt-2 max-w-2xl text-muted-foreground">Sunbeam FX is a workspace package beside Sunbeam. Import its stylesheet after Sunbeam's; 3D scenes come from their own entry so pages without them never load Three.js.</p>
+            <p className="mt-2 max-w-2xl text-muted-foreground">Jens' Design System is a workspace package beside Sunbeam. Import its stylesheet after Sunbeam's; 3D scenes come from their own entry so pages without them never load Three.js.</p>
             <div className="mt-5 grid gap-3 md:grid-cols-2">
               <Code code={`pnpm add @astrafoundry/design @astrafoundry/fx motion
 // for the 3D assets

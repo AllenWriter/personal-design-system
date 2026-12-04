@@ -1,6 +1,6 @@
 import { cn } from "@astrafoundry/design";
 
-/** Sunbeam FX's mark: a sun rising through three beams. */
+/** Jens' Design System mark: a sun rising through three beams. */
 export function Mark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={cn("size-7", className)} aria-hidden>
@@ -15,8 +15,8 @@ export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2 whitespace-nowrap", className)}>
       <Mark />
-      <span className="hidden font-display text-xl leading-none tracking-[-0.01em] min-[420px]:inline">
-        Sunbeam <span className="text-muted-foreground">FX</span>
+      <span className="hidden font-display text-xl leading-none tracking-[-0.01em] min-[480px]:inline">
+        Jens' <span className="text-muted-foreground">Design System</span>
       </span>
     </span>
   );

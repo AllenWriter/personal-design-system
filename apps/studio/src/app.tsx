@@ -8,7 +8,7 @@ export function App() {
   const hash = useHash();
   const view = hash === "canvas" ? "canvas" : "docs";
   useEffect(() => {
-    document.title = view === "canvas" ? "Sunbeam FX · Canvas" : "Sunbeam FX · Docs";
+    document.title = view === "canvas" ? "Jens' Design System · Canvas" : "Jens' Design System · Docs";
   }, [view]);
   if (view === "canvas")
     return (
