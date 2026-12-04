@@ -4,6 +4,9 @@ import { Hand, Layers, Maximize, Minus, MousePointer2, Plus, ScanSearch } from "
 import { useLang } from "../site/i18n.js";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
+/** The floating header sits over the top of the canvas. */
+const TOP = 72;
+
 export interface Board {
   id: string;
   name: string;
@@ -63,9 +66,9 @@ export function DesignCanvas({ boards }: { boards: Board[] }) {
     const el = vp.current;
     if (!el) return;
     const left = layers ? 248 : 0;
-    const W = el.clientWidth - left, H = el.clientHeight - 64;
+    const W = el.clientWidth - left, H = el.clientHeight - 64 - TOP;
     const z = clamp(Math.min((W - pad * 2) / r.w, (H - pad * 2) / r.h), MIN, 1);
-    animateTo({ z, x: left + (W - r.w * z) / 2 - r.x * z, y: (H - r.h * z) / 2 - r.y * z });
+    animateTo({ z, x: left + (W - r.w * z) / 2 - r.x * z, y: TOP + (H - r.h * z) / 2 - r.y * z });
   }, [animateTo, layers]);
 
   const bounds = useCallback(() => {
@@ -93,9 +96,9 @@ export function DesignCanvas({ boards }: { boards: Board[] }) {
     const r = bounds();
     const el = vp.current!;
     const left = layers ? 248 : 0;
-    const W = el.clientWidth - left, H = el.clientHeight - 64;
+    const W = el.clientWidth - left, H = el.clientHeight - 64 - TOP;
     const z = clamp(Math.min((W - 120) / r.w, (H - 120) / r.h), MIN, 1);
-    setView({ z, x: left + (W - r.w * z) / 2 - r.x * z, y: (H - r.h * z) / 2 - r.y * z });
+    setView({ z, x: left + (W - r.w * z) / 2 - r.x * z, y: TOP + (H - r.h * z) / 2 - r.y * z });
     const pending = takePendingBoard();
     if (pending) setTimeout(() => focus(pending), 120);
   }, [heights, boards, bounds, layers, focus]);
@@ -232,7 +235,7 @@ export function DesignCanvas({ boards }: { boards: Board[] }) {
       {/* Layers */}
       {layers ? (
         <aside onPointerDown={(e) => e.stopPropagation()} onWheel={(e) => e.stopPropagation()} data-material="raised"
-          className="absolute bottom-16 left-3 top-3 flex w-56 flex-col rounded-3xl border border-border bg-popover/95 p-2 text-popover-foreground shadow-4 backdrop-blur-xl">
+          className="absolute bottom-16 left-3 top-[80px] flex w-56 flex-col rounded-3xl border border-border bg-popover/95 p-2 text-popover-foreground shadow-4 backdrop-blur-xl">
           <div className="flex items-center justify-between px-2 py-1.5 text-xs text-muted-foreground"><span>{t("Artboards", "画板")}</span><span className="font-mono">{boards.length}</span></div>
           <ul className="flex-1 space-y-0.5 overflow-y-auto">
             {boards.map((bd) => (

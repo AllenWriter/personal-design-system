@@ -11,6 +11,7 @@ export { Meteors } from "./effects/meteors.js";
 export { BentoGrid, BentoCard, type BentoCardProps } from "./effects/bento.js";
 export { QuoteMarquee, type Quote, type QuoteMarqueeProps } from "./effects/quote-marquee.js";
 export { ParticleField, type ParticleFieldProps } from "./effects/particle-field.js";
+export { LiquidGlass, type LiquidGlassProps } from "./effects/liquid-glass.js";
 
 // Editorial blocks.
 export { CoverArt, type CoverArtProps } from "./blocks/cover-art.js";

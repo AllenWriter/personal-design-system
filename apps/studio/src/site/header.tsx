@@ -1,7 +1,8 @@
 import { cn } from "@astrafoundry/design";
+import { LiquidGlass } from "@astrafoundry/fx";
 import { motion } from "motion/react";
 import { Search } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CommandMenu, useCommandHotkey } from "./command.js";
 import { PaletteButton, ThemeButton } from "./theme.js";
 import { go } from "./hash.js";
@@ -19,21 +20,51 @@ function GitHubIcon() {
   );
 }
 
-/** Past the first few pixels the header gets its edge and frosted glass; at the top it sits on the page. */
-function useScrolled() {
-  const [s, set] = useState(false);
+/**
+ * Past the first few pixels the capsule narrows. Like Apple's glass it also
+ * reads what it floats over: above a dark section it turns dark itself.
+ */
+function useGlassState(ref: React.RefObject<HTMLElement | null>) {
+  const [st, set] = useState({ scrolled: false, overDark: false });
   useEffect(() => {
-    const on = () => set(scrollY > 8);
-    on();
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const el = ref.current;
+      let overDark = false;
+      if (el && !document.documentElement.classList.contains("dark")) {
+        const r = el.getBoundingClientRect();
+        const y = r.top + r.height / 2;
+        let dark = 0, n = 0;
+        for (const fx of [0.15, 0.5, 0.85]) {
+          const under = document.elementsFromPoint(r.left + r.width * fx, y).find((x) => !el.contains(x) && !x.contains(el));
+          n++;
+          if (under?.closest(".dark")) dark++;
+        }
+        overDark = dark * 2 > n;
+      }
+      const scrolled = scrollY > 8;
+      set((s) => (s.scrolled === scrolled && s.overDark === overDark ? s : { scrolled, overDark }));
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(read); };
+    read();
     addEventListener("scroll", on, { passive: true });
-    return () => removeEventListener("scroll", on);
-  }, []);
-  return s;
+    addEventListener("resize", on);
+    // The canvas pans without scrolling the page; look again as it moves.
+    addEventListener("wheel", on, { passive: true });
+    addEventListener("pointerup", on);
+    const tick = setInterval(read, 500);
+    const mo = new MutationObserver(on);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-palette"] });
+    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); removeEventListener("wheel", on); removeEventListener("pointerup", on); clearInterval(tick); mo.disconnect(); cancelAnimationFrame(raf); };
+  }, [ref]);
+  return st;
 }
 
 export function Header({ view, className }: { view: "docs" | "canvas"; className?: string }) {
   const { t } = useLang();
-  const scrolled = useScrolled();
+  const bar = useRef<HTMLElement>(null);
+  const { scrolled, overDark } = useGlassState(bar);
   const solid = view === "canvas" || scrolled;
   const [cmd, setCmd] = useState(false);
   useCommandHotkey(setCmd);
@@ -45,52 +76,56 @@ export function Header({ view, className }: { view: "docs" | "canvas"; className
       aria-current={view === id ? "page" : undefined}
       className="relative h-8 whitespace-nowrap rounded-full px-3 text-sm text-muted-foreground outline-none transition-colors hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-2 focus-visible:ring-ring sm:px-4"
     >
-      {view === id ? <motion.span layoutId="hdr-tab" className="absolute inset-0 rounded-full bg-background shadow-1 ring-1 ring-border" transition={{ type: "spring", stiffness: 420, damping: 34 }} /> : null}
+      {view === id ? <motion.span layoutId="hdr-tab" className="absolute inset-0 rounded-full bg-background/85 shadow-1 dark:bg-foreground/15" transition={{ type: "spring", stiffness: 420, damping: 34 }} /> : null}
       <span className="relative">{label}</span>
     </button>
   );
 
   return (
     <>
-      <header
-        className={cn(
-          "grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-2 border-b px-3 transition-[background-color,border-color,box-shadow] duration-300 sm:gap-3 sm:px-5",
-          solid ? "border-border bg-background/75 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent",
-          className,
-        )}
-      >
-        <div className="flex min-w-0 items-center gap-2.5">
-          <button onClick={() => go("docs")} className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Jens' Design System home">
-            <Wordmark />
-          </button>
-          <a href={`${REPO}/commits/feat/sunbeam-fx`} target="_blank" rel="noreferrer" title={t("Changelog", "更新记录")}
-            className="hidden rounded-full border border-border px-2 py-0.5 font-mono text-[11px] leading-4 text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground lg:inline-block">
-            v0.1
-          </a>
-        </div>
+      <div className={cn("pointer-events-none z-40 px-2 pt-2 sm:px-4 sm:pt-3", className)}>
+        <header
+          ref={bar}
+          className={cn(
+            overDark && "dark text-foreground",
+            "pointer-events-auto relative mx-auto grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-2 pl-3 pr-1.5 transition-[max-width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] sm:gap-3 sm:pl-4 sm:pr-2",
+            solid ? "max-w-[1000px]" : "max-w-[1240px]",
+          )}
+        >
+          <LiquidGlass radius={28} />
+          <div className="relative flex min-w-0 items-center gap-2.5">
+            <button onClick={() => go("docs")} className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Jens' Design System home">
+              <Wordmark />
+            </button>
+            <a href={`${REPO}/commits/feat/sunbeam-fx`} target="_blank" rel="noreferrer" title={t("Changelog", "更新记录")}
+              className="hidden rounded-full border border-foreground/10 px-2 py-0.5 font-mono text-[11px] leading-4 text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground lg:inline-block">
+              v0.1
+            </a>
+          </div>
 
-        <nav aria-label={t("Views", "视图")} className="flex items-center gap-0.5 rounded-full bg-flat-face-pressed/70 p-0.5 ring-1 ring-border/60">
-          {tab("docs", t("Docs", "文档"))}
-          {tab("canvas", t("Canvas", "画布"))}
-        </nav>
+          <nav aria-label={t("Views", "视图")} className="relative flex items-center gap-0.5 rounded-full bg-foreground/[0.06] p-0.5">
+            {tab("docs", t("Docs", "文档"))}
+            {tab("canvas", t("Canvas", "画布"))}
+          </nav>
 
-        <div className="flex items-center justify-end gap-0.5 sm:gap-1">
-          <button onClick={() => setCmd(true)} aria-label={t("Search", "搜索")} aria-keyshortcuts="Meta+K Control+K"
-            className="group grid size-9 place-items-center rounded-full text-muted-foreground outline-none hover:bg-flat-face-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:flex lg:h-9 lg:w-52 lg:items-center lg:gap-2 lg:border lg:border-border lg:bg-card/60 lg:px-3 lg:hover:bg-card xl:w-60">
-            <Search className="size-[17px] shrink-0" />
-            <span className="hidden flex-1 text-left text-sm lg:block">{t("Search parts…", "搜索组件…")}</span>
-            <kbd className="hidden rounded-md border border-border bg-background px-1.5 font-mono text-[11px] leading-5 text-muted-foreground lg:block">{mac ? "⌘K" : "Ctrl K"}</kbd>
-          </button>
-          <span aria-hidden className="mx-1 hidden h-5 w-px bg-border lg:block" />
-          <LangButton />
-          <PaletteButton />
-          <ThemeButton />
-          <a href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"
-            className="hidden size-9 place-items-center rounded-full text-muted-foreground outline-none hover:bg-flat-face-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring sm:grid sm:size-10">
-            <GitHubIcon />
-          </a>
-        </div>
-      </header>
+          <div className="relative flex items-center justify-end gap-0.5 sm:gap-1">
+            <button onClick={() => setCmd(true)} aria-label={t("Search", "搜索")} aria-keyshortcuts="Meta+K Control+K"
+              className="group grid size-9 place-items-center rounded-full text-muted-foreground outline-none hover:bg-foreground/[0.06] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:flex lg:h-9 lg:w-52 lg:items-center lg:gap-2 lg:bg-foreground/[0.05] lg:px-3 lg:hover:bg-foreground/[0.08] xl:w-60">
+              <Search className="size-[17px] shrink-0" />
+              <span className="hidden flex-1 text-left text-sm lg:block">{t("Search parts…", "搜索组件…")}</span>
+              <kbd className="hidden rounded-md bg-background/70 px-1.5 font-mono text-[11px] leading-5 text-muted-foreground shadow-1 lg:block">{mac ? "⌘K" : "Ctrl K"}</kbd>
+            </button>
+            <span aria-hidden className="mx-1 hidden h-5 w-px bg-foreground/10 lg:block" />
+            <LangButton />
+            <PaletteButton />
+            <ThemeButton />
+            <a href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"
+              className="hidden size-9 place-items-center rounded-full text-muted-foreground outline-none hover:bg-foreground/[0.06] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring sm:grid sm:size-10">
+              <GitHubIcon />
+            </a>
+          </div>
+        </header>
+      </div>
       <CommandMenu open={cmd} onClose={close} />
     </>
   );

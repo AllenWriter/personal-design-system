@@ -30,7 +30,7 @@ Module colors are CSS variables (`--fx-cover-*`, `--fx-poster-*`, `--fx-3d-*`) i
 
 | Group | Parts | Idea from |
 | --- | --- | --- |
-| Effects | TiltCard, SpotlightCard, GlowBorder, Aurora, Beams, MovingBorder, TextGenerate, LampHeader, Meteors, BentoGrid, QuoteMarquee, ParticleField | Aceternity UI (re-written, not copied); ParticleField is an HTML canvas 2D original |
+| Effects | TiltCard, SpotlightCard, GlowBorder, Aurora, Beams, MovingBorder, TextGenerate, LampHeader, Meteors, BentoGrid, QuoteMarquee, ParticleField, LiquidGlass | Aceternity UI (re-written, not copied); ParticleField is an HTML canvas 2D original; LiquidGlass after Apple's Liquid Glass (refraction in Chromium, frost elsewhere) |
 | Editorial blocks | ArticleRail, FeaturedIndex, PostCard, CoverArt, Changelog, JournalPoster | React Bits Pro blog blocks 13, 12, 1, 8, 9 (layouts only) |
 | Finance | TickerStrip, Sparkline, Delta, StatTile, CandleChart, Keyboard, SplitLogo, AnchorPills, Faq, CtaBand | Abstracted from moneynew.net |
 | Money New app | MarketBoard, StockCard, StockChartWidget, MarketOverview, Watchlist, NewsFeed, TextWidget, BoardSidebar, stableIcon | The app's CanvasConfig board model (12-column widget grid) and sidebar, from the money-new repository |

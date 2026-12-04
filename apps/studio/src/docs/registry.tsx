@@ -1,11 +1,12 @@
 import { Button } from "@astrafoundry/design";
 import {
   AnchorPills, ArticleRail, Aurora, BentoCard, BentoGrid, Beams, BoardSidebar, CandleChart, Changelog, CoverArt, CtaBand,
-  Faq, FeaturedIndex, GlowBorder, JournalPoster, Keyboard, LampHeader, MarketBoard, MarketOverview, Meteors, MovingBorder,
+  Faq, FeaturedIndex, GlowBorder, LiquidGlass, JournalPoster, Keyboard, LampHeader, MarketBoard, MarketOverview, Meteors, MovingBorder,
   NewsFeed, ParticleField, PostCard, QuoteMarquee, Sparkline, SplitLogo, SpotlightCard, StatTile, StockCard, TextGenerate,
   TickerStrip, TiltCard, TiltLayer, Watchlist, candles, priceSeries,
 } from "@astrafoundry/fx";
 import { ArrowRight, NotebookPen, Sparkles } from "lucide-react";
+import { motion } from "motion/react";
 import { useRef, useState, type ReactNode } from "react";
 import { content } from "../site/content.js";
 import { useLang, type L, type T } from "../site/i18n.js";
@@ -27,6 +28,21 @@ export interface Entry {
   /** Preview height in px; "auto" lets the demo size it. */
   height?: number | "auto";
   dark?: boolean;
+}
+
+function GlassDemo({ t }: { t: T }) {
+  const area = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={area} className="relative h-full w-full overflow-hidden rounded-2xl">
+      <CoverArt seed="glass" kind="stripes" />
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-8 font-display text-5xl font-semibold leading-none tracking-tight text-white/90 mix-blend-difference">{t("Light bends at the edge.", "光在边缘弯折。")}</div>
+      <motion.div drag dragConstraints={area} dragElastic={0.15} dragMomentum={false}
+        className="absolute left-1/2 top-1/2 flex h-16 w-72 -translate-x-1/2 -translate-y-1/2 cursor-grab items-center justify-center gap-2 active:cursor-grabbing">
+        <LiquidGlass radius={32} blur={1.5} refraction={36} bezel={22} />
+        <span className="relative text-sm font-medium text-foreground">{t("Drag me", "拖动我")}</span>
+      </motion.div>
+    </div>
+  );
 }
 
 function Anchors() {
@@ -225,6 +241,23 @@ export const ENTRIES: Entry[] = [
       { name: "density", type: "number", def: "9", desc: ["Dots per 10,000 square px.", "每一万平方像素的点数。"] },
       { name: "reach", type: "number", def: "90", desc: ["Radius the pointer pushes, in px.", "指针推开的半径（px）。"] },
       { name: "color", type: "string", desc: ["Dot color; defaults to the text color.", "点的颜色，默认为文字颜色。"] },
+    ],
+  },
+  {
+    id: "liquid-glass", name: ["Liquid glass", "液态玻璃"], group: "effects", origin: ["After Apple's Liquid Glass; written from scratch", "参考苹果 Liquid Glass，从零实现"],
+    summary: ["A pane that frosts, saturates and lights its rim. In Chromium the rim also bends the page behind it, with a little colour split, from an SVG displacement map drawn to the pane's own shape; Safari and Firefox get the frost and light alone. The site header is one. Drag the pill.", "会磨砂、提饱和、边缘带高光的玻璃层。在 Chromium 里，边缘还会按玻璃自身形状生成的 SVG 位移图折射背后的页面，并带一点色散；Safari 和 Firefox 只保留磨砂与光泽。本站的 header 就是它。拖动试试。"],
+    height: 320,
+    demo: ({ t }) => <GlassDemo t={t} />,
+    code: `<nav className="relative flex h-14 items-center px-4">
+  <LiquidGlass radius={28} refraction={28} />
+  <span className="relative">Docs</span>
+</nav>`,
+    props: [
+      { name: "radius", type: "number", def: "999", desc: ["Corner radius in px; half the height or more is a capsule.", "圆角（px），不小于高度一半时是胶囊形。"] },
+      { name: "blur", type: "number", def: "10", desc: ["Frost under the glass, in px.", "玻璃下的磨砂程度（px）。"] },
+      { name: "refraction", type: "number", def: "28", desc: ["How far the rim bends the page, in px. Chromium only; 0 turns it off.", "边缘折射的位移量（px）。仅 Chromium；设为 0 关闭。"] },
+      { name: "bezel", type: "number", def: "18", desc: ["Width of the bending rim, in px.", "折射边缘的宽度（px）。"] },
+      { name: "dispersion", type: "boolean", def: "true", desc: ["Split the colours slightly at the rim.", "在边缘轻微分离色彩（色散）。"] },
     ],
   },
   {

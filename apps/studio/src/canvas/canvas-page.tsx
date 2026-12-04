@@ -5,9 +5,9 @@ import { DesignCanvas } from "./engine.js";
 export function CanvasPage() {
   const boards = useBoards();
   return (
-    <div className="flex h-dvh flex-col overflow-hidden">
-      <Header view="canvas" className="shrink-0" />
-      <div className="min-h-0 flex-1"><DesignCanvas boards={boards} /></div>
+    <div className="relative h-dvh overflow-hidden">
+      <div className="h-full"><DesignCanvas boards={boards} /></div>
+      <Header view="canvas" className="absolute inset-x-0 top-0" />
     </div>
   );
 }
